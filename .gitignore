@@ -1,0 +1,23 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local spending ledger and SQLite journal files
+/backend/.runtime/
+
+# Frontend dependencies and build output
+node_modules/
+frontend/dist/
+
+# macOS metadata
+.DS_Store

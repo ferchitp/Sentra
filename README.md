@@ -1,0 +1,51 @@
+# Sentra
+
+Sentra is a research project that combines traditional static analysis and large language models to detect potential vulnerabilities in Python code.
+
+## Research question
+
+Can combining LLM-based code analysis with traditional static analysis improve software vulnerability detection compared to either approach independently?
+
+## Project layout
+
+- `backend/app/` will contain the FastAPI application and coordinate analysis requests.
+- `backend/app/analyzers/` contains the standalone Bandit and LLM analyzers and the hybrid engine.
+- `backend/tests/` contains the offline regression suite.
+- `frontend/` will contain the React and TypeScript interface, built with Vite and Tailwind CSS.
+- `research/datasets/` will document dataset sources, versions, and labels.
+- `research/evaluation/` contains the [preliminary scan demonstrations](research/evaluation/preliminary_live_scan.md). Formal evaluation scripts and results are planned.
+
+## Resume development
+
+1. Open the existing Sentra folder in VS Code and open a terminal at the project root.
+2. Use the existing Python environment and run the offline regression suite.
+
+   ```bash
+   .venv/bin/python --version
+   .venv/bin/python -m unittest discover -s backend/tests -v
+   ```
+
+3. Read [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) before starting Phase 5.
+
+The offline suite runs Bandit locally and uses mocked LLM responses. For an
+approved live scan, set `OPENAI_API_KEY` privately in the current terminal.
+Terminal exports expire when that session closes. The existing `.venv` uses
+the dependencies pinned in `backend/requirements.txt`.
+
+## Project boundaries
+
+- Treat submitted Python code as data and never execute it.
+- Keep API keys and credentials out of version control.
+- Report experimental results only after running and documenting the evaluation.
+
+## Local LLM spending guard
+
+The budget module defaults to $8 USD and stores reservations and reconciled costs
+in `backend/.runtime/llm_budget.sqlite3`. All reviewer processes should use the
+same ledger path and configured limit. Keep the ledger across restarts. A missing
+ledger at startup starts a new accounting history.
+
+This is a local estimated spending guard. OpenAI does not enforce this limit.
+The guard covers only requests that reserve against this ledger. Input estimates
+include source, instructions, response schema, and framing headroom. Actual
+usage can differ, and unknown usage keeps its reservation outstanding.
