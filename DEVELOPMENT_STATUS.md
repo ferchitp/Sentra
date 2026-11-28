@@ -106,3 +106,10 @@ annotations. Ten benchmark-defined cases are now accepted. Deeper static
 verification of the Flask CVE-2023-30861 release pair confirmed the source
 change, hashes, license, and input size. The pair remains outside the
 manifest pending scoring and context review.
+
+The researcher approved exclusion of verified Flask CVE-2023-30861 from
+the source-only evaluation. The advisory notes retain its pinned evidence
+for future context-aware work. OAuthLib CVE-2026-49265 is the strongest
+remaining lead. Both full files exceed the source limit, and a matched
+excerpt pair is verified for independent review. No real-world case has
+been admitted.

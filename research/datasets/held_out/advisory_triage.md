@@ -8,10 +8,10 @@ for each pending pair. No label authority is assigned yet.
 
 | Advisory | Published evidence | Status and remaining evidence |
 |---|---|---|
-| [Flask CVE-2023-30861](https://github.com/pallets/flask/security/advisories/GHSA-m2qf-hxjv-5gpq) | The maintainer documents a session response header issue. Flask's changelog records the fix in 2.3.2. | Pending. A useful pair must preserve the session access and response context plus the documented cache assumptions. |
-| [Flask GHSA-68rp-wp8r-4726](https://github.com/pallets/flask/security/advisories/GHSA-68rp-wp8r-4726) | The maintainer describes a later session response header issue. | Pending. Compare with the first Flask advisory before selecting either pair to avoid counting substantially overlapping source twice. |
-| [Django CVE-2016-2513](https://www.djangoproject.com/weblog/2016/mar/01/security-releases/) | The maintainer describes a password-hasher timing discrepancy and fixed releases 1.8.10 and 1.9.3. | Pending. The evidence depends on behavior across hasher versions and stored password state. Establish whether a paired input preserves that context and parses under 3.11. |
-| [OAuthLib CVE-2026-49265](https://github.com/advisories/GHSA-xpv3-w29h-x7cv) | The advisory assigns CWE-208 and lists 4.0.0 as patched. | Pending. Confirm affected and fixed source revisions and review whether each independently supported occurrence fits the same 16 KiB input scope. |
+| [Flask CVE-2023-30861](https://github.com/pallets/flask/security/advisories/GHSA-m2qf-hxjv-5gpq) | The maintainer documents a session response header issue. Flask's changelog records the fix in 2.3.2. | Verified and excluded from the current source-only evaluation. See the review below. |
+| [Flask GHSA-68rp-wp8r-4726](https://github.com/pallets/flask/security/advisories/GHSA-68rp-wp8r-4726) | The maintainer describes a later session response header issue. | Screened out for the current study. The missing header also depends on application session access and shared-cache behavior. |
+| [Django CVE-2016-2513](https://www.djangoproject.com/weblog/2016/mar/01/security-releases/) | The maintainer describes a password-hasher timing discrepancy and fixed releases 1.8.10 and 1.9.3. | Screened out for the current study. The timing discrepancy depends on comparing paths with different stored work factors and account states. A single comparison statement would misrepresent the defect. |
+| [OAuthLib CVE-2026-49265](https://github.com/advisories/GHSA-xpv3-w29h-x7cv) | The advisory assigns CWE-208 and lists 4.0.0 as patched. | Best provisional candidate. Both release files exceed the limit. Matched, syntax-checked excerpts are proposed below for independent review. |
 | [certifi CVE-2022-23491](https://github.com/certifi/python-certifi/security/advisories/GHSA-43fp-rhv2-5gv8) | The maintainer documents a trust-store removal in 2022.12.07. | Excluded. The changed artifact is certificate data, without a corresponding Python statement to score. |
 | [certifi CVE-2023-37920](https://github.com/certifi/python-certifi/security/advisories/GHSA-xqr8-7jwr-rhp7) | The advisory documents another trust-store removal. | Excluded for the same source-annotation constraint. |
 
@@ -28,19 +28,20 @@ These are candidate source revisions. Paired source hashes, licenses,
 and annotation spans remain unverified.
 [Flask 2.3.2 release](https://github.com/pallets/flask/releases/tag/2.3.2)
 
-## Deeper verification · Flask CVE-2023-30861
+## Verified and excluded · Flask CVE-2023-30861
 
 The reviewed GitHub advisory lists releases earlier than 2.2.5 as affected
 on the 2.2 branch and 2.2.5 as fixed. Use 2.2.3 and 2.2.5 for this
 investigation. These releases avoid the discrepancy between the two
-advisory pages about the 2.3 range. The reviewed advisory classifies the
-issue as CWE-539. The maintainer's advisory page gives no CWE.
-[Maintainer advisory](https://github.com/pallets/flask/security/advisories/GHSA-m2qf-hxjv-5gpq) · [Reviewed advisory](https://github.com/advisories/GHSA-m2qf-hxjv-5gpq)
+advisory pages about the 2.3 range. GitHub's CNA entry in the official CVE record assigns CWE-539 (Use of
+Persistent Cookies Containing Sensitive Information). The maintainer's
+advisory page gives no CWE.
+[Maintainer advisory](https://github.com/pallets/flask/security/advisories/GHSA-m2qf-hxjv-5gpq) · [Official CVE record](https://www.cve.org/CVERecord?id=CVE-2023-30861)
 
 | Release | Commit | Source bytes | SHA-256 of `src/flask/sessions.py` |
 |---|---|---:|---|
-| Affected 2.2.3 | `41d4f62909bb426c84e9d057151f7d734695320a` | 15,847 | `ebaa06944faff6269cf9e6f9e2d14ddc82c08c9d4579eb871d6c3df1455aa317` |
-| Fixed 2.2.5 | `47af817c8fe01045c641b97f8fb784c7ad864eee` | 15,927 | `69d58246725811325c8e386572f520651e52d0332a29072d4b49f3918f60f54b` |
+| [Affected 2.2.3](https://github.com/pallets/flask/blob/41d4f62909bb426c84e9d057151f7d734695320a/src/flask/sessions.py#L402-L419) | `41d4f62909bb426c84e9d057151f7d734695320a` | 15,847 | `ebaa06944faff6269cf9e6f9e2d14ddc82c08c9d4579eb871d6c3df1455aa317` |
+| [Fixed 2.2.5](https://github.com/pallets/flask/blob/47af817c8fe01045c641b97f8fb784c7ad864eee/src/flask/sessions.py#L386-L421) | `47af817c8fe01045c641b97f8fb784c7ad864eee` | 15,927 | `69d58246725811325c8e386572f520651e52d0332a29072d4b49f3918f60f54b` |
 
 Both release files fit Sentra's byte limit and parse under Python 3.11.
 Both revisions carry the same BSD-3-Clause `LICENSE.rst` with SHA-256
@@ -57,9 +58,53 @@ lines 387–388. These are source review anchors. A scoring span has
 not been approved.
 [Fixed release changelog](https://github.com/pallets/flask/blob/47af817c8fe01045c641b97f8fb784c7ad864eee/CHANGES.rst)
 
-**Pending admission.** The root cause is an omitted response header and
-the reported disclosure depends on application and cache behavior. Decide
-whether the file is a fair input for all three analyzers and whether a
-single accepted span or multiple locations would represent the same
-occurrence. Keep the pair outside the manifest until those decisions and
-its potential overlap with the later Flask advisory are reviewed.
+**Decision: excluded from the current evaluation.** The defect omits a
+response header, so the cookie write and the earlier header guard are two
+reasonable anchors for one occurrence. The application and proxy behavior
+needed to establish disclosure is outside the submitted file. Requiring
+exact CWE-539 and one source location would conflate detecting the omission,
+inferring deployment context, and matching the advisory's classification.
+Retain the pair for a potential context-aware or omission-detection study
+that gives all modes equivalent context and defines anchor rules in
+advance.
+
+## Best provisional pair · OAuthLib CVE-2026-49265
+
+GitHub's CNA record assigns CWE-208 (Observable Timing Discrepancy), lists
+3.3.1 within the affected range, and identifies 4.0.0 as fixed. Both PKCE
+helpers replace ordinary string equality with `hmac.compare_digest`.
+The proposed positive reports two occurrences at the two comparison
+statements. The fixed negative is scoped to these two comparisons.
+The advisory treats this as defense in depth and does not establish
+practical remote account takeover.
+[Official CVE record](https://www.cve.org/CVERecord?id=CVE-2026-49265) · [Reviewed advisory](https://github.com/advisories/GHSA-xpv3-w29h-x7cv)
+
+Source path at both commits:
+`oauthlib/oauth2/rfc6749/grant_types/authorization_code.py`.
+
+| Revision | Whole file bytes | Whole file SHA-256 |
+|---|---:|---|
+| [Affected 3.3.1](https://github.com/oauthlib/oauthlib/blob/a2779c65b3e961f1b49c05a2417c0ae819f3f8c4/oauthlib/oauth2/rfc6749/grant_types/authorization_code.py#L1-L61) | 26,086 | `0d6931601c4e88a078fb3ccf5f052c035ad6a4bb2171efb9c218e088a7272dc6` |
+| [Fixed 4.0.0](https://github.com/oauthlib/oauthlib/blob/145a9a4690cb4d9de30d15fcc2984e34c49df741/oauthlib/oauth2/rfc6749/grant_types/authorization_code.py#L1-L63) | 24,817 | `0ec8f0acda8399c04fa054c70020d5f59e303f68f94d21eb7959dd769e0c3212` |
+
+Both revisions use BSD-3-Clause. The `LICENSE` blobs match with SHA-256
+`0028aa4763a8a0b09ca4c68d585263474cf9aaa6ec69ffbef3a31a9eccdd3b91`.
+[Affected license](https://github.com/oauthlib/oauthlib/blob/a2779c65b3e961f1b49c05a2417c0ae819f3f8c4/LICENSE) · [Fixed license](https://github.com/oauthlib/oauthlib/blob/145a9a4690cb4d9de30d15fcc2984e34c49df741/LICENSE)
+
+Proposed excerpts include the original module header, imports, and both
+complete helpers. They omit the surrounding grant implementation. They
+are raw contiguous prefixes with no rewriting, so original and excerpt
+line numbers coincide. Whole files and excerpts were checked with the
+Python 3.11 AST parser.
+
+| Proposed excerpt | Bytes | SHA-256 | Proposed ground truth |
+|---|---:|---|---|
+| 3.3.1, lines 1–61 | 1,843 | `abd44e1570d2ac4b6fc48b84915eb54aa76944ba9ca6994b688eda5957459dbd` | CWE-208 at 47–47 (S256) and 61–61 (plain). |
+| 4.0.0, lines 1–63 | 1,907 | `f9c8bcbe385919c9efeddab5820ffd534540d5dd7d0c862e08d8383bf7108eac` | Scoped negative, no expected span. The corrected comparisons are on lines 51 and 63. |
+
+For independent review, check whether the function names and docstrings
+supply enough security context, and whether the two distinct comparison
+statements warrant one label each. The fixed docstring still depicts
+equality as a description of the protocol, so review the executable
+statements when labeling. Both revisions would share one pair ID if
+approved. No source was vendored, and the pair remains outside the manifest.
