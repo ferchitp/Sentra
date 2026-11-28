@@ -2,6 +2,18 @@
 
 Sentra is a research project that combines traditional static analysis and large language models to detect potential vulnerabilities in Python code.
 
+## Public portfolio
+
+[Sentra](https://sentra-lab.pages.dev/) is hosted on Cloudflare Pages Free.
+It includes the [research overview](https://sentra-lab.pages.dev/research/),
+the [research report (PDF)](https://sentra-lab.pages.dev/research/sentra-research-report.pdf),
+and a [static scanner demonstration](https://sentra-lab.pages.dev/scan/)
+with precomputed synthetic examples. The live scanner runs locally.
+
+From the repository root, run `npm --prefix frontend ci` and
+`npm --prefix frontend run build:portfolio`. Publish only
+`frontend/dist-portfolio` through [Cloudflare Pages Direct Upload](frontend/portfolio/DEPLOYMENT.md).
+
 ## Research question
 
 Can combining LLM-based code analysis with traditional static analysis improve software vulnerability detection compared to either approach independently?

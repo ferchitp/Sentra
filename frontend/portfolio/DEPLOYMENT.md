@@ -1,12 +1,14 @@
 # Sentra static portfolio · Cloudflare Pages
 
-This checkpoint prepares the public static site for review. Publishing
-requires separate approval. The local scanner remains available through
-the existing Vite entry point and local FastAPI configuration.
+The public static site is [Sentra](https://sentra-lab.pages.dev/), deployed
+from portfolio checkpoint `7f723577e48a7270a4faf0691ca1cfa70cd91b9f`.
+The local scanner remains available through the existing Vite entry point
+and local FastAPI configuration.
 
 | Setting | Value |
 |---|---|
 | Pages plan | Free |
+| Pages project | `sentra-lab` |
 | Publish method | Direct Upload from a local build |
 | Project root | Sentra repository root |
 | Node version tested | 24.21.0 |
@@ -31,8 +33,8 @@ URLs to their canonical routes, and `404.html` handles unmatched paths.
 The static content security policy blocks network connections and form
 submissions and limits scripts, styles, images, and fonts to the site
 itself. It denies framing and prohibits camera, microphone, and location
-permissions. The same headers are applied in the local preview. The
-Cloudflare edge behavior will be checked after publishing approval.
+permissions. The same headers are applied in the local preview and were
+verified on Cloudflare after publication.
 [Cloudflare Pages routing](https://developers.cloudflare.com/pages/configuration/serving-pages/) · [Headers](https://developers.cloudflare.com/pages/configuration/headers/)
 
 The public entry imports precomputed demo data and rendering components.
@@ -77,15 +79,15 @@ two figures, and the PDF. Backend code, credentials, environment files,
 raw research data, budget ledgers, journals, source maps, repository
 metadata, and other internal project files are outside the output.
 
-## Deployment checklist after approval
+## Deployment checklist for approved updates
 
 1. Check out the approved static portfolio checkpoint and run the install,
    test, and portfolio build commands from the repository root. Review
    the emitted inventory.
 2. Start the local preview. Check the landing page, scanner example controls,
    research charts, PDF, and a direct reload of both nested pages.
-3. In Cloudflare, create a Free Pages Direct Upload project. Upload only
-   `frontend/dist-portfolio`. Leave the GitHub repository private and
+3. In Cloudflare, open the existing `sentra-lab` Pages project and create
+   a production deployment. Upload only `frontend/dist-portfolio`. Leave the GitHub repository private and
    leave environment variables, Functions, and paid services unconfigured.
 4. On the resulting HTTPS `.pages.dev` URL, verify routes with and
    without trailing slashes, 404 handling, headers, PDF access, and no

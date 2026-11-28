@@ -176,3 +176,17 @@ document the scoped OWASP improvement and both OAuthLib misses. The
 regeneration from the captured record and sanitized export. The report
 and sanitized export support offline reproduction. The researcher approved
 the revised report, figures, methodology, and disclosure.
+
+## Phase 10 · Stage 1 public portfolio deployed
+
+[Sentra](https://sentra-lab.pages.dev/) is live on Cloudflare Pages Free
+using Direct Upload from portfolio checkpoint `7f72357`. The release
+contains only the static landing page, research overview, approved PDF
+and figures, and precomputed synthetic scanner demo. The repository is
+private. Live scanning remains local.
+
+Public HTTPS, direct navigation and refresh, canonical redirects, 404
+responses, research PDF integrity, security headers, and responsive
+layouts at 1,440, 834, 390, and 320 px were verified. Demo interactions
+made no backend or external API requests. Future updates follow the
+[static deployment guide](frontend/portfolio/DEPLOYMENT.md).
