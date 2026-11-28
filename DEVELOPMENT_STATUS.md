@@ -126,3 +126,13 @@ The researcher approved the OAuthLib pair. The manifest now includes
 excerpts and license are archived as text. Review the
 [12-case pilot plan](research/datasets/held_out/pilot_plan.md) before
 freezing the dataset or authorizing a paid run.
+
+## Frozen pilot · offline preparation complete
+
+The approved 12-case inputs, scoring, matcher and reviewer versions are
+locked. The corrected design captures Bandit and LLM once per case and
+reconstructs Hybrid from those captures. The offline preflight verified
+the source artifacts and estimated $0.093175500 for 12 API requests.
+Formal execution awaits approval. See the
+[pilot plan](research/datasets/held_out/pilot_plan.md) for preflight,
+the run journal, and how to handle interruptions.

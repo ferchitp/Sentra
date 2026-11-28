@@ -2,7 +2,7 @@
 
 Ten OWASP cases are accepted after independent review. The batch
 contains five benchmark positives and five scoped negatives. The corpus
-remains unfrozen.
+is frozen for the approved pilot.
 
 All benchmark label authority comes from the pinned OWASP scoring
 contract. Group suffixes below are prefixed with `owasp-python-` in the

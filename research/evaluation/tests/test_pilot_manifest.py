@@ -1,4 +1,4 @@
-"""Offline checks for the provisional held-out manifest."""
+"""Offline checks for the frozen held-out manifest."""
 
 import ast
 import hashlib
@@ -25,7 +25,7 @@ class PilotManifestTests(unittest.TestCase):
     def test_pinned_provenance(self):
         self.assertEqual(SOURCE["revision"], "f1291485808b66e20ddb6b01b10dc71b3df8c8ba")
         self.assertEqual(SOURCE["license"], "GPL-3.0-only")
-        self.assertFalse(MANIFEST["frozen"])
+        self.assertTrue(MANIFEST["frozen"])
         self.assertEqual(MANIFEST["source_limit_bytes"], 16 * 1024)
         self.assertEqual(
             {case["case_id"]: case["sha256"] for case in CASES},

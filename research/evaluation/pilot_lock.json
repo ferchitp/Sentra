@@ -1,0 +1,46 @@
+{
+  "run_id": "sentra-12-case-pilot-v1",
+  "case_count": 12,
+  "planning_ceiling_nanodollars": 250000000,
+  "experiment": {
+    "case_order": "case_id_ascending",
+    "scoring_modes": [
+      "exact",
+      "related"
+    ],
+    "scope": "admitted_cwes_and_direct_relations_or_missing",
+    "label_authorities": [
+      "benchmark_defined",
+      "independently_verified_real_world"
+    ]
+  },
+  "runtime": {
+    "python": "3.11.2",
+    "bandit": "1.9.4",
+    "openai": "3.60.0",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "prompt": "1.0.0",
+    "matcher": "1.0.0",
+    "cwe_relationships": "1.0.0",
+    "output_tokens": 1024,
+    "timeout_seconds": 30.0,
+    "source_limit_bytes": 16384
+  },
+  "sha256": {
+    "research/datasets/held_out/pilot_manifest.json": "e8a8f7dc01f8194c4d51b5bd82cb899f0332a42cab2de77f52ae723c93565ec2",
+    "research/evaluation/protocol.md": "323251b81c62c062f300d6754a28f2245504200e47269954bb4c8cf1163e70d7",
+    "research/evaluation/score.py": "8c7e085a24ee7e9e32f6a828aaa113d4b4593248caf0b63ce89d6ea629ed68ee",
+    "backend/requirements.txt": "069533b4783ccfdf12295b6ecae04dbfc67d7882a5217114851f0305f4fcecf5",
+    "backend/app/analyzers/bandit_runner.py": "04564554a5d2c51f2d54e9a31b684d702695eae40f0ef0c0d6e83e8ec50b512e",
+    "backend/app/analyzers/bandit_parser.py": "3f5b36cd472c298cdd9d5ff3eb0307c39ae46b90e1f3d6cef0a22be85dcb55ef",
+    "backend/app/analyzers/models.py": "f609884a362a36cf28703e6e3ab10a81d9732e4908b3026841ab4182ed429899",
+    "backend/app/analyzers/llm_budget.py": "0638ca3bbd54da58517ad17d3d878d9807047bea6f878e1f0cf4ce9bb6aad605",
+    "backend/app/analyzers/llm_reviewer.py": "a6d818ffd29f4d95fbb4f07063c59dc20741acb48be65da1476467d3588d554f",
+    "backend/app/analyzers/llm_prompt.py": "cb28917b05d44bbe9534263a67adcc957574249c194a45af78d5b11e95b6123a",
+    "backend/app/analyzers/llm_schema.py": "eaff0961a5f87dc9aa76582479c1b5efa60cd27f940535de91f68e238f10d38c",
+    "backend/app/analyzers/hybrid_matching.py": "a594b37409aca3bd34957298baa54425b8433f97795e92916ac549d0a60d7b13",
+    "backend/app/analyzers/hybrid_analyzer.py": "e8c6a54e45bb3216d39f4f6e908460960d4cd2c206c83a091297eeae385c7196",
+    "backend/app/api_models.py": "91754fed5f91bf37d2e9afe1880b789174a8440c2e41739aece8c95195e73fd4",
+    "research/evaluation/run_pilot.py": "78256dc1995b67b8d1d73eab68cf3a5fc216cde8ced5c04600371a89cc934ca6"
+  }
+}

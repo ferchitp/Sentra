@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "frozen": false,
+  "frozen": true,
   "source_limit_bytes": 16384,
   "source": {
     "type": "benchmark",

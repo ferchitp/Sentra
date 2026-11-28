@@ -127,5 +127,4 @@ a false positive, even when another occurrence in the same case is
 missed. No scanner or upstream code is run by these tests.
 
 The exact UTF-8 source bytes and upstream license are preserved as text
-under [real_world](real_world/oauthlib-cve-2026-49265). The evaluation
-is unfrozen.
+under [real_world](real_world/oauthlib-cve-2026-49265). The pair is included in the frozen pilot.

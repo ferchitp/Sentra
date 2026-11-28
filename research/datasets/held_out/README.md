@@ -1,8 +1,7 @@
 # Held-out pilot for review
 
 The manifest records ten accepted OWASP benchmark files and two accepted
-OAuthLib excerpts under separate label authorities. The dataset remains
-unfrozen.
+OAuthLib excerpts under separate label authorities. The dataset is frozen for the approved pilot. Execution awaits approval.
 
 ## Independent labeling exercise
 
