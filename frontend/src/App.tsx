@@ -1,21 +1,19 @@
-import { useState } from 'react'
-import { AnalysisModePicker } from './features/scanner/AnalysisModePicker'
-import type { AnalysisMode } from './features/scanner/analysisMode'
+import { Brand, LandingPage } from './LandingPage'
 
 export function App() {
-  const [mode, setMode] = useState<AnalysisMode>('bandit')
+  if (window.location.pathname.replace(/\/$/, '') !== '/scan') {
+    return <LandingPage />
+  }
 
   return (
     <>
       <header className="site-header">
-        <div className="container">Sentra</div>
+        <div className="container"><Brand /></div>
       </header>
-      <main className="container exercise">
-        <h1>Scanner setup</h1>
-        <section className="panel" aria-label="Scanner configuration">
-          <AnalysisModePicker value={mode} onChange={setMode} />
-          <p>Selected mode: <output>{mode}</output></p>
-        </section>
+      <main className="container scanner-reservation">
+        <h1>Scanner dashboard</h1>
+        <p>The interactive dashboard is planned for the next stage.</p>
+        <a href="/">Return to overview</a>
       </main>
     </>
   )
