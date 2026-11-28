@@ -1,8 +1,8 @@
 # Sentra development checkpoint
 
 Phases 1 through 5 are complete for the prototype. The FastAPI backend passed
-offline tests and manual verification in Swagger. Phase 6 is at the design
-review stage.
+offline tests and manual verification in Swagger. Phase 6 has started with the
+React, TypeScript, and Vite scaffold.
 
 | Phase | Completed work |
 |---|---|
@@ -21,10 +21,13 @@ hybrid run combined their reports into one shared finding.
 
 1. Open the existing workspace and run the offline suite using the
    [README restart instructions](README.md#resume-development).
-2. Review the Phase 6 plan for the landing page, scanner dashboard, and
-   cloud-analysis consent.
-3. After approving the plan, start with the Vite frontend scaffold and the
-   mode picker exercise. Keep local Bandit as the default.
+2. Complete the mode picker exercise in
+   `frontend/src/features/scanner/AnalysisModePicker.tsx`. The practice page
+   starts in Bandit mode.
+3. From `frontend/`, run `npm test` and `npm run build`. The picker tests
+   expect the radio group supplied by the exercise.
+4. Review the picker together before building the landing page and scanner
+   dashboard or connecting to the backend.
 
 The virtual environment is local in `.venv/`. Keep the existing budget ledger
 at `backend/.runtime/llm_budget.sqlite3` to preserve spending history. API keys,

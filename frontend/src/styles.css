@@ -1,0 +1,56 @@
+:root {
+  --sentra-navy: #101344;
+  --sentra-ocean: #123d70;
+  --sentra-turquoise: #00d6c9;
+  --sentra-turquoise-light: #e2faf8;
+  --sentra-ice: #f4f7fb;
+  --sentra-white: #fff;
+  color: var(--sentra-navy);
+  background: var(--sentra-ice);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.container {
+  width: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  padding-block: 1rem;
+  background: var(--sentra-navy);
+  color: var(--sentra-white);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.exercise {
+  padding-block: clamp(2rem, 8vw, 5rem);
+}
+
+.exercise h1 {
+  margin-block: 0 1.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+}
+
+.panel {
+  max-width: 42rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #ced8e8;
+  border-radius: 0.75rem;
+  background: var(--sentra-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sentra-ocean);
+  outline-offset: 3px;
+}
