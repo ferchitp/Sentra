@@ -7,7 +7,7 @@ import {
   scanSource,
 } from '../../api/sentra'
 import type { ScanResult } from '../../api/sentra'
-import { Brand } from '../../LandingPage'
+import { Brand } from '../../Brand'
 import { AnalysisModePicker } from './AnalysisModePicker'
 import type { AnalysisMode } from './analysisMode'
 import { ScanResults } from './ScanResults'

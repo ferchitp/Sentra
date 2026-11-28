@@ -1,3 +1,4 @@
+import { Brand } from './Brand'
 import './landing.css'
 
 const sectionLinks = [
@@ -33,15 +34,6 @@ const workflow = [
   ['Choose an analysis mode', 'Start with local Bandit analysis. LLM and Hybrid require consent before sending source to OpenAI.'],
   ['Review the evidence', 'Inspect the reported lines, severity, confidence, and CWE identifiers. Compare original engine reports in Hybrid mode.'],
 ] as const
-
-export function Brand() {
-  return (
-    <a className="sentra-brand" href="/" aria-label="Sentra home">
-      <span className="sentra-mark" aria-hidden="true"><span /></span>
-      <span>Sentra</span>
-    </a>
-  )
-}
 
 function AnalysisFlow() {
   return (

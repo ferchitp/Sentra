@@ -35,6 +35,12 @@
   border-bottom: 1px solid #353866;
 }
 
+.landing-header :focus-visible,
+.landing-hero :focus-visible,
+.landing-footer :focus-visible {
+  outline-color: var(--sentra-turquoise);
+}
+
 .header-layout,
 .footer-layout {
   display: flex;
@@ -42,56 +48,6 @@
   justify-content: space-between;
   gap: 1.25rem;
   min-height: 5rem;
-}
-
-.sentra-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: inherit;
-  text-decoration: none;
-  font-size: 1.35rem;
-  font-weight: 740;
-  letter-spacing: -0.05em;
-}
-
-.sentra-mark {
-  position: relative;
-  display: grid;
-  width: 2.1rem;
-  height: 2.1rem;
-  place-items: center;
-  border: 1px solid #66e9dc;
-  border-radius: 0.55rem;
-  background: #1b3658;
-}
-
-.sentra-mark::before,
-.sentra-mark::after {
-  position: absolute;
-  width: 0.43rem;
-  height: 0.43rem;
-  border: solid var(--sentra-turquoise);
-  content: '';
-}
-
-.sentra-mark::before {
-  left: 0.42rem;
-  border-width: 0 0 2px 2px;
-  transform: rotate(45deg);
-}
-
-.sentra-mark::after {
-  right: 0.42rem;
-  border-width: 2px 2px 0 0;
-  transform: rotate(45deg);
-}
-
-.sentra-mark > span {
-  width: 2px;
-  height: 0.8rem;
-  background: #defbf8;
-  transform: rotate(18deg);
 }
 
 .landing-nav,
@@ -106,6 +62,7 @@
 .footer-layout nav a {
   color: var(--pale-ink);
   font-size: 0.94rem;
+  font-family: var(--font-ui);
   font-weight: 560;
   text-underline-offset: 0.35em;
   text-decoration: none;
@@ -125,6 +82,7 @@
   padding: 0.65rem 1.25rem;
   border: 1px solid transparent;
   border-radius: 0.45rem;
+  font-family: var(--font-ui);
   font-size: 0.95rem;
   font-weight: 700;
   text-align: center;
@@ -201,10 +159,11 @@
 }
 
 .hero-copy h1 {
-  font-size: clamp(3.7rem, 7.9vw, 7.5rem);
-  font-weight: 760;
+  font-family: var(--font-editorial);
+  font-size: clamp(4rem, 8.8vw, 8.25rem);
+  font-weight: 400;
   line-height: 0.94;
-  letter-spacing: -0.082em;
+  letter-spacing: -0.035em;
 }
 
 .hero-copy h1 span {
@@ -302,7 +261,7 @@
   overflow-x: auto;
   padding: 0.85rem;
   color: #e6edff;
-  font: clamp(0.76rem, 1.1vw, 0.92rem) / 1.8 ui-monospace, Menlo, monospace;
+  font: clamp(0.76rem, 1.1vw, 0.92rem) / 1.8 var(--font-code);
 }
 
 .source-code div {
@@ -312,6 +271,8 @@
 }
 
 .source-code div > span { color: #99a9ce; }
+.source-code code { font: inherit; }
+
 .source-code b { color: #c3b4ff; font-weight: 600; }
 .source-code strong { color: #81f0e7; font-weight: 600; }
 .source-code em { color: #ffe3a7; font-style: normal; }
@@ -432,10 +393,11 @@
 
 .landing h2 {
   max-width: 23ch;
-  font-size: clamp(2.2rem, 4.5vw, 4.1rem);
-  font-weight: 735;
-  line-height: 1.04;
-  letter-spacing: -0.062em;
+  font-family: var(--font-editorial);
+  font-size: clamp(2.55rem, 5.1vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .landing h3 {
@@ -514,7 +476,7 @@
   display: block;
   margin-bottom: 0.7rem;
   color: #145f58;
-  font: 650 0.95rem ui-monospace, Menlo, monospace;
+  font: 650 0.95rem var(--font-code);
 }
 
 .research-layout,
@@ -597,7 +559,7 @@
 @media (max-width: 28rem) {
   .landing-width { width: calc(100% - 2rem); }
   .landing-nav { gap: 0.35rem 0.9rem; }
-  .hero-copy h1 { font-size: clamp(3.05rem, 12vw, 4rem); }
+  .hero-copy h1 { font-size: clamp(3.55rem, 14vw, 4.8rem); }
   .hero-actions .landing-button { flex: 1; min-width: max-content; }
   .flow-engines > div { font-size: 0.875rem; }
   .flow-engines small { font-size: 0.8rem; }

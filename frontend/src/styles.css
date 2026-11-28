@@ -1,3 +1,35 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   --sentra-navy: #101344;
   --sentra-ocean: #123d70;
@@ -5,9 +37,13 @@
   --sentra-turquoise-light: #e2faf8;
   --sentra-ice: #f4f7fb;
   --sentra-white: #fff;
+  --font-editorial: "Instrument Serif", Georgia, serif;
+  --font-ui: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   color: var(--sentra-navy);
   background: var(--sentra-ice);
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.5;
 }
 
