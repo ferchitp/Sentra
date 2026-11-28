@@ -56,16 +56,17 @@ interface ScanResultsProps {
   result: ScanResult | null
   loading: boolean
   error: string | null
+  demo?: boolean
 }
 
-export function ScanResults({ result, loading, error }: ScanResultsProps) {
+export function ScanResults({ result, loading, error, demo = false }: ScanResultsProps) {
   const metadata = result?.metadata
 
   return (
     <section className="scanner-panel results-panel" aria-labelledby="results-title">
       <div className="scanner-panel-heading">
         <h2 id="results-title">Security results</h2>
-        {result && <span className={`scanner-badge scan-${result.outcome}`}>{outcomeLabels[result.outcome]}</span>}
+        {result && <span className={`scanner-badge scan-${result.outcome}`}>{demo ? 'Precomputed example' : outcomeLabels[result.outcome]}</span>}
       </div>
 
       {loading && (
@@ -96,7 +97,7 @@ export function ScanResults({ result, loading, error }: ScanResultsProps) {
             {result.outcome === 'failed' && <p>The requested analysis did not complete. Check the engine status below.</p>}
             {result.outcome === 'complete' && (
               <p>{result.findings.length === 0
-                ? 'No findings were reported in this scan.'
+                ? (demo ? 'This example has no findings for the selected mode.' : 'No findings were reported in this scan.')
                 : `${result.findings.length} ${result.findings.length === 1 ? 'finding' : 'findings'} reported.`}</p>
             )}
           </div>
@@ -110,13 +111,13 @@ export function ScanResults({ result, loading, error }: ScanResultsProps) {
               return (
                 <li key={engine}>
                   <strong>{engineNames[engine]}</strong>
-                  <span>{status}</span>
+                  <span>{demo ? 'Precomputed' : status}</span>
                   {report.latency_seconds !== null && <span>{seconds(report.latency_seconds)}</span>}
                 </li>
               )
             })}
           </ul>
-          <dl className="scan-metadata">
+          {!demo && <dl className="scan-metadata">
             <div><dt>Total latency</dt><dd>{seconds(metadata.latency_seconds)}</dd></div>
             {metadata.usage && (
               <div><dt>Tokens</dt><dd>{metadata.usage.input_tokens} input · {metadata.usage.output_tokens} output
@@ -131,7 +132,7 @@ export function ScanResults({ result, loading, error }: ScanResultsProps) {
             {metadata.returned_model && <div><dt>Model</dt><dd>{metadata.returned_model}</dd></div>}
             {metadata.prompt_version && <div><dt>Prompt version</dt><dd>{metadata.prompt_version}</dd></div>}
             {metadata.matching_rule_version && <div><dt>Matching rules</dt><dd>{metadata.matching_rule_version}</dd></div>}
-          </dl>
+          </dl>}
 
           {result.outcome === 'partial' && result.findings.length === 0 && (
             <p className="results-note">The completed engine reported no findings.</p>

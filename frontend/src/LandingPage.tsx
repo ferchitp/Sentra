@@ -67,7 +67,8 @@ function AnalysisFlow() {
   )
 }
 
-export function LandingPage() {
+export function LandingPage({ portfolio = false }: { portfolio?: boolean }) {
+  const scannerHref = portfolio ? '/scan/' : '/scan'
   return (
     <div className="landing" id="top">
       <a className="skip-link" href="#main-content">Skip to content</a>
@@ -77,7 +78,7 @@ export function LandingPage() {
           <nav className="landing-nav" aria-label="Main navigation">
             {sectionLinks.map(([label, anchor]) => <a key={anchor} href={`#${anchor}`}>{label}</a>)}
           </nav>
-          <a className="landing-button header-button" href="/scan">Open scanner</a>
+          <a className="landing-button header-button" href={scannerHref}>Open scanner</a>
         </div>
       </header>
 
@@ -92,7 +93,7 @@ export function LandingPage() {
                 See where a finding comes from and what the code shows.
               </p>
               <div className="hero-actions">
-                <a className="landing-button primary-button" href="/scan">Open scanner</a>
+                <a className="landing-button primary-button" href={scannerHref}>Open scanner</a>
                 <a className="landing-button quiet-button" href="#workflow">See how it works</a>
               </div>
             </div>
@@ -130,8 +131,9 @@ export function LandingPage() {
               {workflow.map(([title, description], index) => (
                 <li key={title}>
                   <span className="step-index" aria-hidden="true">0{index + 1}</span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
+                  <h3>{portfolio && index === 0 ? 'Choose an example' : title}</h3>
+                  <p>{portfolio && index === 0 ? 'Use a built-in synthetic Python example. The demo accepts no source submissions.' :
+                    portfolio && index === 1 ? 'Switch between precomputed Bandit, LLM, and Hybrid views.' : description}</p>
                 </li>
               ))}
             </ol>
@@ -149,13 +151,20 @@ export function LandingPage() {
               </p>
             </div>
             <div className="research-panel">
-              <h3>Planned comparison</h3>
+              <h3>{portfolio ? 'Exploratory pilot' : 'Planned comparison'}</h3>
               <ul>
                 <li>Bandit only</li>
                 <li>LLM only</li>
                 <li>Hybrid analysis</li>
               </ul>
-              <p>Each approach will be evaluated on the same labeled inputs. Formal evaluation results are pending.</p>
+              {portfolio ? (
+                <>
+                  <p>Hybrid detected three of five OWASP findings. All modes missed both labeled OAuthLib comparisons.</p>
+                  <a className="landing-button quiet-button" href="/research/">Explore the research</a>
+                </>
+              ) : (
+                <p>Each approach will be evaluated on the same labeled inputs. Formal evaluation results are pending.</p>
+              )}
             </div>
           </div>
         </section>
@@ -183,10 +192,10 @@ export function LandingPage() {
         <section className="landing-callout" aria-labelledby="callout-title">
           <div className="landing-width callout-layout">
             <div>
-              <h2 id="callout-title">Start with a local scan.</h2>
-              <p>Use Bandit to check Python source on your machine.</p>
+              <h2 id="callout-title">{portfolio ? 'Explore the scanner demo.' : 'Start with a local scan.'}</h2>
+              <p>{portfolio ? 'Compare precomputed results on synthetic Python examples.' : 'Use Bandit to check Python source on your machine.'}</p>
             </div>
-            <a className="landing-button callout-button" href="/scan">Open scanner</a>
+            <a className="landing-button callout-button" href={scannerHref}>Open scanner</a>
           </div>
         </section>
       </main>
@@ -198,7 +207,7 @@ export function LandingPage() {
           <nav aria-label="Footer navigation">
             <a href="#research">Research</a>
             <a href="#about">About</a>
-            <a href="/scan">Scanner</a>
+            <a href={scannerHref}>Scanner</a>
           </nav>
         </div>
       </footer>

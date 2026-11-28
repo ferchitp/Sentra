@@ -1,0 +1,87 @@
+.portfolio-nav a {
+  color: #d7dff2;
+}
+
+.portfolio-intro h1 {
+  max-width: 18ch;
+  margin: 0;
+  font: 400 clamp(3rem, 7vw, 6rem) / 1 var(--font-editorial);
+  text-wrap: balance;
+}
+
+.portfolio-intro p:not(.section-label) {
+  max-width: 38rem;
+  margin-block: 1.25rem;
+  font-size: 1.08rem;
+}
+
+.portfolio-results {
+  max-width: 60rem;
+}
+
+.portfolio-results p {
+  max-width: 66ch;
+}
+
+.portfolio-results figure {
+  margin: 1.5rem 0;
+  padding: clamp(0.6rem, 3vw, 1.5rem);
+  border: 1px solid #dae3ee;
+  border-radius: 0.55rem;
+  background: var(--sentra-white);
+}
+
+.portfolio-results figure img {
+  display: block;
+  width: min(100%, 42rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+.portfolio-results figcaption {
+  margin-top: 0.75rem;
+  color: #41536d;
+  font-size: 0.875rem;
+}
+
+.portfolio-table {
+  width: min(100%, 34rem);
+  border-collapse: collapse;
+  font-size: clamp(0.81rem, 2vw, 1rem);
+}
+
+.portfolio-table caption {
+  margin-bottom: 0.5rem;
+  text-align: left;
+  font-weight: 650;
+}
+
+.portfolio-table th,
+.portfolio-table td {
+  padding: 0.6rem clamp(0.3rem, 2vw, 1rem);
+  border-bottom: 1px solid #dae3ee;
+  text-align: left;
+}
+
+.demo-picker {
+  max-width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.demo-code {
+  height: auto;
+  min-height: 7rem;
+}
+
+.demo-code > pre:not(.editor-gutter) {
+  min-width: 0;
+  overflow-x: auto;
+  margin: 0;
+  padding: 0.8rem 0.7rem;
+  color: #f3f7ff;
+  font: 0.92rem / 1.7 var(--font-code);
+}
+
+.demo-code code { font: inherit; }
+.demo-code > pre:focus-visible { outline-color: var(--sentra-turquoise); }
+.research-panel .landing-button { margin-top: 0.85rem; }
