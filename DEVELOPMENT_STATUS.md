@@ -1,9 +1,8 @@
 # Sentra development checkpoint
 
-Phases 1 through 5 are complete for the prototype. The FastAPI backend passed
-offline tests and manual verification in Swagger. Phase 6 has started with the
-React, TypeScript, and Vite scaffold. The landing page is approved and the
-integrated scanner dashboard is ready for review.
+Phases 1 through 6 are complete for the prototype. The FastAPI backend passed
+offline tests and manual verification in Swagger. The React, TypeScript, and
+Vite landing page and integrated scanner dashboard are approved.
 
 Cinthia implemented `AnalysisModePicker.tsx` as a controlled radio group for
 Bandit, LLM, and Hybrid. Review confirmed all five component tests and the
@@ -23,14 +22,23 @@ standalone and hybrid demos and the manual FastAPI verification. Both analyzers
 found the hardcoded password placeholder on line 1 in the earlier demos. The
 hybrid run combined their reports into one shared finding.
 
+## Phase 6 verification
+
+- All 15 frontend tests and all 120 offline backend tests passed. The
+  production frontend build passed. Cloud tests used mocked responses.
+- The browser dashboard sent its synthetic example to the local FastAPI
+  Bandit endpoint. The scan completed with one Bandit-only finding on line 2,
+  CWE-259, LOW severity, and MEDIUM confidence. The dashboard reported
+  0.645 seconds for Bandit and 0.653 seconds total for this demonstration.
+- The private [GitHub checkpoint](https://github.com/ferchitp/Sentra/commit/13a8f879ec605e89eda5ac876070794a997c4ebe)
+  was verified at `13a8f87` on `main`. It preserves the earlier checkpoints,
+  including Cinthia's picker implementation.
+
 ## Next review
 
-1. Open the existing workspace and run the offline suite using the
-   [README restart instructions](README.md#resume-development).
-2. Use the [README frontend instructions](README.md#run-the-local-frontend)
-   to open both routes and verify the Bandit example.
-3. Review the scanner presentation and result states together. Cloud states
-   can be verified with the frontend's mocked tests.
+Review and approve the Phase 7 dataset and evaluation protocol before adding
+research code or running paid experiments. The [README frontend instructions](README.md#run-the-local-frontend)
+describe how to verify the dashboard locally with Bandit.
 
 The virtual environment is local in `.venv/`. Keep the existing budget ledger
 at `backend/.runtime/llm_budget.sqlite3` to preserve spending history. API keys,
