@@ -1,8 +1,8 @@
 # Held-out pilot for review
 
-The manifest records ten complete files from OWASP Benchmark for Python
-v0.1. All ten are accepted as benchmark-defined labels after independent
-review. The dataset remains unfrozen.
+The manifest records ten accepted OWASP benchmark files and two accepted
+OAuthLib excerpts under separate label authorities. The dataset remains
+unfrozen.
 
 ## Independent labeling exercise
 
@@ -106,3 +106,6 @@ under 3.12. No interpreter was installed and no source was changed.
 The [candidate register](candidate_register.md) consolidates the accepted
 pilot and six additional reviewed benchmark cases. The separate
 [advisory screening](advisory_triage.md) records six real-world leads.
+
+See the [proposed 12-case pilot plan](pilot_plan.md) for the distribution,
+limitations, and offline budget estimate.

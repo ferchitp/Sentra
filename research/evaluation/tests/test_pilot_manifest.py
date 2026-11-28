@@ -12,7 +12,8 @@ import unittest
 DATASETS = Path(__file__).resolve().parents[2] / "datasets"
 MANIFEST = json.loads((DATASETS / "held_out" / "pilot_manifest.json").read_text())
 SOURCE = MANIFEST["source"]
-CASES = MANIFEST["cases"]
+ALL_CASES = MANIFEST["cases"]
+CASES = [case for case in ALL_CASES if case["label_authority"] == "benchmark_defined"]
 UPSTREAM = os.getenv("SENTRA_PILOT_UPSTREAM")
 
 
@@ -46,11 +47,11 @@ class PilotManifestTests(unittest.TestCase):
         development = sorted((DATASETS / "development").glob("dev-*.py.txt"))
         self.assertEqual(len(development), 4)
         development_hashes = {sha256(path.read_bytes()) for path in development}
-        hashes = {case["sha256"] for case in CASES}
-        self.assertEqual(len(hashes), len(CASES))
+        hashes = {case["sha256"] for case in ALL_CASES}
+        self.assertEqual(len(hashes), len(ALL_CASES))
         self.assertTrue(hashes.isdisjoint(development_hashes))
-        self.assertEqual({case["split"] for case in CASES}, {"held_out"})
-        self.assertEqual(len({case["case_id"] for case in CASES}), len(CASES))
+        self.assertEqual({case["split"] for case in ALL_CASES}, {"held_out"})
+        self.assertEqual(len({case["case_id"] for case in ALL_CASES}), len(ALL_CASES))
 
     def test_label_authority_and_template_grouping(self):
         expected = {

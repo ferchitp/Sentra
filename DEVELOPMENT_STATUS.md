@@ -113,3 +113,16 @@ for future context-aware work. OAuthLib CVE-2026-49265 is the strongest
 remaining lead. Both full files exceed the source limit, and a matched
 excerpt pair is verified for independent review. No real-world case has
 been admitted.
+
+The researcher independently reviewed the OAuthLib excerpts and
+identified line 49 as the S256 equality operator. The admission proposal
+uses the complete inclusive expression span 47–49 and treats the two
+comparisons as findings in one affected case. Offline checks verify
+the source inputs and duplicate scoring. The pair awaits approval and
+remains outside the manifest.
+
+The researcher approved the OAuthLib pair. The manifest now includes
+12 accepted cases across the two label authorities. The exact OAuthLib
+excerpts and license are archived as text. Review the
+[12-case pilot plan](research/datasets/held_out/pilot_plan.md) before
+freezing the dataset or authorizing a paid run.

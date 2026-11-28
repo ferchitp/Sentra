@@ -10,6 +10,24 @@ def finding(cwe: str | None, line: int, source: str = "bandit") -> Finding:
 
 
 class TestScoreCases(unittest.TestCase):
+    def test_two_occurrences_in_one_case_with_duplicate_prediction(self) -> None:
+        labels = (
+            GroundTruthFinding("CWE-208", ((47, 49),)),
+            GroundTruthFinding("CWE-208", ((61, 61),)),
+        )
+        for first_line in (47, 48, 49):
+            with self.subTest(first_line=first_line):
+                first = finding("CWE-208", first_line)
+                second = finding("CWE-208", 61)
+                case = EvaluationCase("affected fixture", "complete", labels, (first, first, second))
+                score = score_cases([case], mode="exact")
+                self.assertEqual(score.scored_cases, 1)
+                self.assertEqual((score.true_positives, score.false_positives, score.false_negatives), (2, 1, 0))
+
+                missing_second = EvaluationCase("affected fixture", "complete", labels, (first, first))
+                score = score_cases([missing_second], mode="exact")
+                self.assertEqual((score.true_positives, score.false_positives, score.false_negatives), (1, 1, 1))
+
     def test_maximum_matching_reassigns_ambiguous_predictions(self) -> None:
         labels = (
             GroundTruthFinding("CWE-259", ((1, 2),)),

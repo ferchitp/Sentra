@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "frozen": false,
   "source_limit_bytes": 16384,
   "source": {
@@ -265,6 +265,93 @@
       "independent_context_limitations": [
         "The negative is scoped to destination control at this redirect."
       ]
+    },
+    {
+      "case_id": "OAUTHLIB-3.3.1",
+      "split": "held_out",
+      "review_status": "accepted",
+      "label_authority": "independently_verified_real_world",
+      "group_id": "oauthlib-cve-2026-49265",
+      "disposition": "vulnerable",
+      "cwe_under_test": 208,
+      "findings": [
+        {
+          "cwe": 208,
+          "spans": [
+            [
+              47,
+              49
+            ]
+          ]
+        },
+        {
+          "cwe": 208,
+          "spans": [
+            [
+              61,
+              61
+            ]
+          ]
+        }
+      ],
+      "rationale": "Both reviewed PKCE helpers use ordinary string equality. The S256 operator is at line 49, within the complete return span 47–49.",
+      "path": "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+      "repository": "https://github.com/oauthlib/oauthlib",
+      "revision": "a2779c65b3e961f1b49c05a2417c0ae819f3f8c4",
+      "release": "3.3.1",
+      "full_file_sha256": "0d6931601c4e88a078fb3ccf5f052c035ad6a4bb2171efb9c218e088a7272dc6",
+      "full_file_bytes": 26086,
+      "submitted_path": "real_world/oauthlib-cve-2026-49265/oauthlib-3.3.1.py.txt",
+      "sha256": "abd44e1570d2ac4b6fc48b84915eb54aa76944ba9ca6994b688eda5957459dbd",
+      "bytes": 1843,
+      "lines": 61,
+      "line_mapping": {
+        "original_start": 1,
+        "original_end": 61,
+        "submitted_start": 1,
+        "submitted_end": 61
+      },
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "local_license_path": "real_world/oauthlib-cve-2026-49265/LICENSE",
+      "license_sha256": "0028aa4763a8a0b09ca4c68d585263474cf9aaa6ec69ffbef3a31a9eccdd3b91",
+      "cve": "CVE-2026-49265",
+      "cve_url": "https://www.cve.org/CVERecord?id=CVE-2026-49265",
+      "advisory_url": "https://github.com/advisories/GHSA-xpv3-w29h-x7cv"
+    },
+    {
+      "case_id": "OAUTHLIB-4.0.0",
+      "split": "held_out",
+      "review_status": "accepted",
+      "label_authority": "independently_verified_real_world",
+      "group_id": "oauthlib-cve-2026-49265",
+      "disposition": "scoped_negative",
+      "cwe_under_test": 208,
+      "findings": [],
+      "rationale": "Both reviewed PKCE helpers use hmac.compare_digest at lines 51 and 63. The negative applies only to those comparisons.",
+      "path": "oauthlib/oauth2/rfc6749/grant_types/authorization_code.py",
+      "repository": "https://github.com/oauthlib/oauthlib",
+      "revision": "145a9a4690cb4d9de30d15fcc2984e34c49df741",
+      "release": "4.0.0",
+      "full_file_sha256": "0ec8f0acda8399c04fa054c70020d5f59e303f68f94d21eb7959dd769e0c3212",
+      "full_file_bytes": 24817,
+      "submitted_path": "real_world/oauthlib-cve-2026-49265/oauthlib-4.0.0.py.txt",
+      "sha256": "f9c8bcbe385919c9efeddab5820ffd534540d5dd7d0c862e08d8383bf7108eac",
+      "bytes": 1907,
+      "lines": 63,
+      "line_mapping": {
+        "original_start": 1,
+        "original_end": 63,
+        "submitted_start": 1,
+        "submitted_end": 63
+      },
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "local_license_path": "real_world/oauthlib-cve-2026-49265/LICENSE",
+      "license_sha256": "0028aa4763a8a0b09ca4c68d585263474cf9aaa6ec69ffbef3a31a9eccdd3b91",
+      "cve": "CVE-2026-49265",
+      "cve_url": "https://www.cve.org/CVERecord?id=CVE-2026-49265",
+      "advisory_url": "https://github.com/advisories/GHSA-xpv3-w29h-x7cv"
     }
   ]
 }

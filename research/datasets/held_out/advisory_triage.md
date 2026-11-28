@@ -1,17 +1,15 @@
 # Real-world advisory screening
 
-These six public advisories were screened for a Python source pair and
-remain outside the held-out manifest. Release identifiers below are
-published advisory evidence. Except where noted, source revisions, applicable licenses,
-hashes, exact classification, and scoring spans still need verification
-for each pending pair. No label authority is assigned yet.
+Six public advisories were screened for paired Python inputs. Release
+identifiers below are published advisory evidence. Only the admitted
+OAuthLib pair has independently verified real-world label authority.
 
 | Advisory | Published evidence | Status and remaining evidence |
 |---|---|---|
 | [Flask CVE-2023-30861](https://github.com/pallets/flask/security/advisories/GHSA-m2qf-hxjv-5gpq) | The maintainer documents a session response header issue. Flask's changelog records the fix in 2.3.2. | Verified and excluded from the current source-only evaluation. See the review below. |
 | [Flask GHSA-68rp-wp8r-4726](https://github.com/pallets/flask/security/advisories/GHSA-68rp-wp8r-4726) | The maintainer describes a later session response header issue. | Screened out for the current study. The missing header also depends on application session access and shared-cache behavior. |
 | [Django CVE-2016-2513](https://www.djangoproject.com/weblog/2016/mar/01/security-releases/) | The maintainer describes a password-hasher timing discrepancy and fixed releases 1.8.10 and 1.9.3. | Screened out for the current study. The timing discrepancy depends on comparing paths with different stored work factors and account states. A single comparison statement would misrepresent the defect. |
-| [OAuthLib CVE-2026-49265](https://github.com/advisories/GHSA-xpv3-w29h-x7cv) | The advisory assigns CWE-208 and lists 4.0.0 as patched. | Best provisional candidate. Both release files exceed the limit. Matched, syntax-checked excerpts are proposed below for independent review. |
+| [OAuthLib CVE-2026-49265](https://github.com/advisories/GHSA-xpv3-w29h-x7cv) | The advisory assigns CWE-208 and lists 4.0.0 as patched. | Admitted after independent review. Both release files exceed the limit, so the admitted pair uses matched, syntax-checked excerpts. |
 | [certifi CVE-2022-23491](https://github.com/certifi/python-certifi/security/advisories/GHSA-43fp-rhv2-5gv8) | The maintainer documents a trust-store removal in 2022.12.07. | Excluded. The changed artifact is certificate data, without a corresponding Python statement to score. |
 | [certifi CVE-2023-37920](https://github.com/certifi/python-certifi/security/advisories/GHSA-xqr8-7jwr-rhp7) | The advisory documents another trust-store removal. | Excluded for the same source-annotation constraint. |
 
@@ -19,7 +17,7 @@ For an admitted pair, record immutable revisions, source license evidence
 at both revisions, input hashes and byte counts, CWE and inclusive span
 for each supported occurrence, and a scoped rationale for the fixed
 negative. Keep the two revisions in one group. The real-world target
-remains six admitted pairs and these screening results count as zero.
+was originally six pairs. This screening produced one admitted pair.
 
 For CVE-2023-30861, the upstream annotated release tags resolve to
 `721abdc3810057269503a72d2db80fb826f3c85c` (2.3.1) and
@@ -68,7 +66,7 @@ Retain the pair for a potential context-aware or omission-detection study
 that gives all modes equivalent context and defines anchor rules in
 advance.
 
-## Best provisional pair · OAuthLib CVE-2026-49265
+## Admitted pair · OAuthLib CVE-2026-49265
 
 GitHub's CNA record assigns CWE-208 (Observable Timing Discrepancy), lists
 3.3.1 within the affected range, and identifies 4.0.0 as fixed. Both PKCE
@@ -99,12 +97,35 @@ Python 3.11 AST parser.
 
 | Proposed excerpt | Bytes | SHA-256 | Proposed ground truth |
 |---|---:|---|---|
-| 3.3.1, lines 1–61 | 1,843 | `abd44e1570d2ac4b6fc48b84915eb54aa76944ba9ca6994b688eda5957459dbd` | CWE-208 at 47–47 (S256) and 61–61 (plain). |
+| 3.3.1, lines 1–61 | 1,843 | `abd44e1570d2ac4b6fc48b84915eb54aa76944ba9ca6994b688eda5957459dbd` | CWE-208 at 47–49 (S256) and 61–61 (plain). |
 | 4.0.0, lines 1–63 | 1,907 | `f9c8bcbe385919c9efeddab5820ffd534540d5dd7d0c862e08d8383bf7108eac` | Scoped negative, no expected span. The corrected comparisons are on lines 51 and 63. |
 
-For independent review, check whether the function names and docstrings
-supply enough security context, and whether the two distinct comparison
-statements warrant one label each. The fixed docstring still depicts
-equality as a description of the protocol, so review the executable
-statements when labeling. Both revisions would share one pair ID if
-approved. No source was vendored, and the pair remains outside the manifest.
+The researcher's independent review confirmed both comparisons and
+corrected the S256 anchor. The equality operator is on line 49. Lines
+47–49 are the smallest inclusive span covering the complete multiline
+return expression. The exact matcher can therefore credit a report
+anchored at the start of the statement or at the operator. Line 61
+contains the complete plain comparison. The fixed helper docstring
+still describes protocol-level equality. Its executable return is the
+evidence for the scoped negative.
+
+The researcher approved **one affected case with two ground-truth
+findings** and **one fixed case with no ground-truth findings**. Both share
+group ID `oauthlib-cve-2026-49265` in the held-out split. Their authority is
+independently verified real-world, reported separately from
+benchmark-defined results under the existing protocol. These annotations
+cover the reviewed timing discrepancy in the two helpers. They give no
+security verdict for other code or deployments.
+
+The opt-in offline test validates the exact excerpt bytes through
+`ScanRequest` for all three modes, checks whole-file, excerpt, and
+license hashes, and compares each helper's AST and line locations against
+the original. Each excerpt starts at original line 1, so submitted line
+numbers equal the original numbers through its final line. The separate
+scorer fixture checks that an extra report for one occurrence counts as
+a false positive, even when another occurrence in the same case is
+missed. No scanner or upstream code is run by these tests.
+
+The exact UTF-8 source bytes and upstream license are preserved as text
+under [real_world](real_world/oauthlib-cve-2026-49265). The evaluation
+is unfrozen.
