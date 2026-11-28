@@ -36,13 +36,12 @@ hybrid run combined their reports into one shared finding.
 
 ## Next review
 
-Phase 7 Stage 1 is ready for Cinthia's labeling exercise. Review the
-[labeling guide](research/datasets/README.md) and annotate the
-[four development cases](research/datasets/development/README.md) before
-comparing labels. The held-out corpus and offline scorer are pending.
-Cinthia will implement the exact CWE and line-span match predicate after
-the next approval. The [README frontend instructions](README.md#run-the-local-frontend)
-describe how to verify the dashboard locally with Bandit.
+All four revised Phase 7 development annotations matched their reference
+labels. See the [labeling review](research/datasets/development/labeling_review.md).
+Cinthia implemented the exact CWE and inclusive line-span predicate in
+`research/evaluation/score.py`. Stage 2 adds deterministic offline scoring,
+coverage reporting, and a [scoring protocol](research/evaluation/protocol.md).
+The held-out corpus remains unfrozen and construction awaits approval.
 
 The virtual environment is local in `.venv/`. Keep the existing budget ledger
 at `backend/.runtime/llm_budget.sqlite3` to preserve spending history. API keys,

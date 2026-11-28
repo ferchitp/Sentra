@@ -6,8 +6,8 @@ development-only cases and do not contain real credentials. No upstream
 benchmark or application source is reproduced. Keep these files excluded
 from the held-out set and from formal metrics.
 
-Read each text file independently. The expected disposition, CWE, and line
-span are intentionally withheld until you submit your annotations. Start
+Read each text file independently before opening the [completed labeling
+review](labeling_review.md). Start
 with the [labeling guide](../README.md) and use only the supplied source and
 its stated context. Do not run the snippets or use scanner output as a label.
 
