@@ -104,8 +104,8 @@ read-only preflight; it does not run analyzers or write a journal.
 
 ```sh
 .venv/bin/python -m research.evaluation.run_pilot \
-  --owasp-repo /tmp/sentra-pilot.FjtwE0/upstream \
-  --oauthlib-repo /tmp/sentra-oauthlib-review-nov28
+  --owasp-repo "$SENTRA_PILOT_UPSTREAM" \
+  --oauthlib-repo "$SENTRA_OAUTHLIB_UPSTREAM"
 ```
 
 After execution approval, add `--execute` in the terminal configured with

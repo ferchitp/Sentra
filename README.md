@@ -1,110 +1,72 @@
 # Sentra
 
-Sentra is a research project that combines traditional static analysis and large language models to detect potential vulnerabilities in Python code.
+Sentra is an independent undergraduate research project that compares Bandit, an LLM reviewer, and a combination of both for finding potential vulnerabilities in Python source. The prototype includes a local scanner, a frozen evaluation workflow, and a public portfolio.
 
-## Public portfolio
+[Public website](https://sentra-lab.pages.dev/) · [Scanner demo](https://sentra-lab.pages.dev/scan/) · [Research overview](https://sentra-lab.pages.dev/research/) · [Research report (PDF)](research/report/sentra-research-report.pdf)
 
-[Sentra](https://sentra-lab.pages.dev/) is hosted on Cloudflare Pages Free.
-It includes the [research overview](https://sentra-lab.pages.dev/research/),
-the [research report (PDF)](https://sentra-lab.pages.dev/research/sentra-research-report.pdf),
-and a [static scanner demonstration](https://sentra-lab.pages.dev/scan/)
-with precomputed synthetic examples. The live scanner runs locally.
+## Research at a glance
 
-From the repository root, run `npm --prefix frontend ci` and
-`npm --prefix frontend run build:portfolio`. Publish only
-`frontend/dist-portfolio` through [Cloudflare Pages Direct Upload](frontend/portfolio/DEPLOYMENT.md).
+**Question.** Can combining LLM-based review with traditional static analysis improve vulnerability detection compared with either approach alone?
 
-## Research question
+The frozen exploratory pilot used 12 cases: ten OWASP BenchmarkPython cases and an independently verified vulnerable/fixed OAuthLib pair. Bandit and the pinned LLM reviewer each ran once per case. The Hybrid results were reconstructed from their captured outputs using a deterministic matcher. On the OWASP stratum, scoped F1 was **0.333 for Bandit, 0.444 for the LLM, and 0.600 for Hybrid**. Complementary detections explain the improvement on this sample. The matcher produced zero shared findings. All three modes missed both labeled CWE-208 occurrences in the affected OAuthLib excerpt.
 
-Can combining LLM-based code analysis with traditional static analysis improve software vulnerability detection compared to either approach independently?
+Public benchmark exposure, correlated templates, scoped negatives, one model pass per case, and limited real-world coverage constrain what these results establish. See the [full report](research/report/README.md), [scoring protocol](research/evaluation/protocol.md), [dataset manifest](research/datasets/held_out/pilot_manifest.json), and [sanitized results](research/report/pilot_results.json).
 
-## Exploratory research results
+## Architecture
 
-In a frozen 12-case pilot, Hybrid combined complementary detections and
-achieved scoped F1 of 0.600 on ten OWASP cases, compared with 0.333 for Bandit
-and 0.444 for the LLM. No shared Hybrid matches occurred. All three modes
-missed both labeled CWE-208 occurrences in the affected OAuthLib excerpt.
-The results describe this small exploratory sample.
-[Research report](research/report/README.md) ·
-[PDF](research/report/sentra-research-report.pdf) ·
-[Sanitized results](research/report/pilot_results.json)
+![Sentra system architecture showing the independent Bandit and LLM analyzers and their Hybrid output](research/report/figures/01-architecture.svg)
 
-## Project layout
+- **Local interface.** React, TypeScript, and Vite render the scanner. FastAPI validates source up to 16 KiB, dispatches work, and returns structured findings and metadata.
+- **Independent analyzers.** Bandit inspects Python syntax without executing the submitted code. With explicit consent, the OpenAI reviewer reads the same source and returns candidates with line references and verbatim evidence. Sentra validates those candidates against the submission.
+- **Hybrid results.** The deterministic matcher compares original reports using versioned CWE relationships and line locations. Original evidence, severity, confidence, and failure status remain available for comparison.
+- **Public portfolio.** Cloudflare Pages serves a separate static build with synthetic, precomputed findings. It has no live scanner endpoint, backend dependency, or paid API access.
 
-- `backend/app/` will contain the FastAPI application and coordinate analysis requests.
-- `backend/app/analyzers/` contains the standalone Bandit and LLM analyzers and the hybrid engine.
-- `backend/tests/` contains the offline regression suite.
-- `frontend/` will contain the React and TypeScript interface, built with Vite and Tailwind CSS.
-- `research/datasets/` will document dataset sources, versions, and labels.
-- `research/evaluation/` contains the frozen pilot runner, scoring protocol, and earlier [scan demonstrations](research/evaluation/preliminary_live_scan.md).
+See [development history and contributions](DEVELOPMENT_STATUS.md), the [architecture figure](research/report/figures/01-architecture.svg), and [deployment instructions](frontend/portfolio/DEPLOYMENT.md).
 
-## Resume development
+## Set up a fresh clone
 
-1. Open the existing Sentra folder in VS Code and open a terminal at the project root.
-2. Use the existing Python environment and run the offline regression suite.
+Use Git, Python 3.11, and Node.js 24.21.0. These commands assume a macOS or Linux shell. The frozen pilot used Python 3.11.2. The current offline workflow also supports patched Python 3.11 releases.
 
-   ```bash
-   .venv/bin/python --version
-   .venv/bin/python -m unittest discover -s backend/tests -v
-   ```
+```sh
+git clone https://github.com/ferchitp/Sentra.git
+cd Sentra
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements-toolchain.txt
+.venv/bin/python -m pip install -r backend/requirements.txt
+.venv/bin/python -m pip check
+npm --prefix frontend ci
+```
 
-3. Read [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for the current checkpoint.
+The first requirements file updates the packaging tools. The second contains the unchanged frozen analyzer dependencies.
 
-## Run the local API
+### Run a local Bandit scan
 
-From the project root, start the single-worker backend on loopback:
+Start the single-worker API from the repository root:
 
-```bash
+```sh
 .venv/bin/python -m backend.app.main
 ```
 
-Open [Swagger UI](http://127.0.0.1:8000/docs) or check
-[backend health](http://127.0.0.1:8000/health). Use `bandit` for a local scan.
-`llm` and `hybrid` require an `Idempotency-Key` header and can incur API
-charges. Reuse the same key when retrying the same submission.
+In another terminal, run `npm --prefix frontend run dev`. Open the [local scanner](http://127.0.0.1:5173/scan), leave Bandit selected, and load the synthetic example. The [API documentation](http://127.0.0.1:8000/docs) describes the request and response fields.
 
-Phase 5 is complete. A manual Swagger check returned HTTP 200 for both health
-and a Bandit-only scan. The scan completed with one CWE-259 finding. See the
-[manual verification record](research/evaluation/preliminary_live_scan.md#manual-fastapi-verification).
-## Run the local frontend
+Bandit, the static portfolio, and all regression tests run without a model key. The optional local LLM and Hybrid modes send source to OpenAI and can incur costs. Keep `OPENAI_API_KEY` in your local environment and use these modes only with authorization to share the source. The local estimated spending guard defaults to $8 and stores accounting records under `backend/.runtime/`. Keep its ledger across restarts. OpenAI does not enforce Sentra's local estimate.
 
-With the local API running, start Vite from the project root:
+### Run the offline checks
 
-```bash
-npm --prefix frontend ci
-npm --prefix frontend run dev
-```
-
-Open the [landing page](http://127.0.0.1:5173/) or the
-[scanner dashboard](http://127.0.0.1:5173/scan). To verify the integration
-locally, leave Bandit selected, load the synthetic example, and analyze it.
-LLM and Hybrid require explicit cloud consent before the browser submits the
-source. Frontend tests use mocked responses.
-
-```bash
+```sh
+env -u OPENAI_API_KEY .venv/bin/python -m unittest discover -s backend/tests -v
+env -u OPENAI_API_KEY .venv/bin/python -m unittest discover -s research/evaluation/tests -v
 npm --prefix frontend test
 npm --prefix frontend run build
+npm --prefix frontend run build:portfolio
 ```
 
-The offline suite runs Bandit locally and uses mocked LLM responses. For an
-approved live scan, set `OPENAI_API_KEY` privately in the current terminal.
-Terminal exports expire when that session closes. The existing `.venv` uses
-the dependencies pinned in `backend/requirements.txt`.
+The default research suite skips the two tests that compare vendored inputs and metadata against upstream Git objects. See [reproducibility instructions](research/report/REPRODUCIBILITY.md) to enable them. To preview the static portfolio without FastAPI, run `npm --prefix frontend run preview:portfolio` and open [the local preview](http://127.0.0.1:4173/).
 
-## Project boundaries
+## Reproduce the research artifacts
 
-- Treat submitted Python code as data and never execute it.
-- Keep API keys and credentials out of version control.
-- Report experimental results only after running and documenting the evaluation.
+The [offline reproducibility guide](research/report/REPRODUCIBILITY.md) covers regenerating the report and figures from sanitized results, checking pinned source provenance, and independently recomputing scores from the original private journal. A fresh clone has what it needs to regenerate the presentation. The original journal and ledger remain private.
 
-## Local LLM spending guard
+## License and security
 
-The budget module defaults to $8 USD and stores reservations and reconciled costs
-in `backend/.runtime/llm_budget.sqlite3`. All reviewer processes should use the
-same ledger path and configured limit. Keep the ledger across restarts. A missing
-ledger at startup starts a new accounting history.
-
-This is a local estimated spending guard. OpenAI does not enforce this limit.
-The guard covers only requests that reserve against this ledger. Input estimates
-include source, instructions, response schema, and framing headroom. Actual
-usage can differ, and unknown usage keeps its reservation outstanding.
+Sentra's original implementation is available under [Apache-2.0](LICENSE). See [licensing scope](LICENSING.md) for research and branding terms, [third-party notices](THIRD_PARTY_NOTICES.md) for upstream terms, and the [security policy](SECURITY.md) for private reporting.

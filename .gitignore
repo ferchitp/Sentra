@@ -22,3 +22,19 @@ frontend/dist-portfolio/
 
 # macOS metadata
 .DS_Store
+
+# Credentials, runtime records, and API captures outside their usual directory
+.envrc
+.netrc
+.npmrc.local
+*.pem
+*.key
+.runtime/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+sentra-*-pilot*.jsonl
+raw-api-response*

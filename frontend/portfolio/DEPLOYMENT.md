@@ -5,6 +5,12 @@ from portfolio checkpoint `7f723577e48a7270a4faf0691ca1cfa70cd91b9f`.
 The local scanner remains available through the existing Vite entry point
 and local FastAPI configuration.
 
+The production license-notice update was verified on November 28, 2026.
+[Deployment 4db90ac9](https://4db90ac9.sentra-lab.pages.dev/) adds
+[the software license notices](https://sentra-lab.pages.dev/THIRD_PARTY_NOTICES.txt).
+The original public pages, script, stylesheet, fonts, logo, figures, and
+research PDF matched the previous deployment byte for byte.
+
 | Setting | Value |
 |---|---|
 | Pages plan | Free |
@@ -53,6 +59,7 @@ files when it serves the site.
 
 ```text
 404.html
+THIRD_PARTY_NOTICES.txt
 _headers
 _redirects
 assets/main-CHXU6Bl_.js
@@ -75,7 +82,7 @@ scan/index.html
 ```
 
 The allowlist only copies the wordmark, fonts and licensing notices,
-two figures, and the PDF. Backend code, credentials, environment files,
+two figures, and the PDF. The build also generates the frontend software license notices at `/THIRD_PARTY_NOTICES.txt`. Backend code, credentials, environment files,
 raw research data, budget ledgers, journals, source maps, repository
 metadata, and other internal project files are outside the output.
 

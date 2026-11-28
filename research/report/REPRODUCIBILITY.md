@@ -10,6 +10,21 @@ separate benchmark and advisory label authority. The
 [pilot plan](../datasets/held_out/pilot_plan.md) describes the acquisition
 and collection procedure. The two workflows below have different purposes. Regenerating the presentation uses the sanitized scores. Independently recomputing those scores requires the original local captures and frozen implementation. Neither workflow reruns the experiment.
 
+## Verify upstream provenance
+
+Set up Python as described in the [project README](../../README.md). From the repository root, use fresh working directories outside the project for the two upstream clones:
+
+```sh
+provenance_dir=$(mktemp -d)
+git clone --no-checkout https://github.com/OWASP-Benchmark/BenchmarkPython.git "$provenance_dir/benchmark"
+git clone --no-checkout https://github.com/oauthlib/oauthlib.git "$provenance_dir/oauthlib"
+export SENTRA_PILOT_UPSTREAM="$provenance_dir/benchmark"
+export SENTRA_OAUTHLIB_UPSTREAM="$provenance_dir/oauthlib"
+env -u OPENAI_API_KEY .venv/bin/python -m unittest discover -s research/evaluation/tests -v
+```
+
+The tests read pinned Git objects named in the manifest, so the checked-out upstream branches do not determine the tested bytes. If a pinned object is unavailable, report the provenance check as blocked. The verification reads source without executing it.
+
 ## Recompute the sanitized results
 
 From the Sentra root, use the tested project Python environment. The
@@ -40,13 +55,16 @@ computed numeric values and uses `null` for undefined ratios.
 
 ## Generate the five vector figures and the PDF
 
-Use a Python environment with ReportLab 4.4.9 installed. The renderer
+Use a separate environment with ReportLab 4.4.9 installed. It is a report-generation dependency, outside the frozen analyzer environment. The renderer
 runs offline and only needs the Markdown and sanitized JSON. It embeds
 the same vector drawings directly in the PDF. The results can be
 regenerated from the repository copy without access to the journal. With the sanitized export alone, a reader can recreate the presentation and check consistency between the tables and figures. The export does not contain the original predictions needed for an independent scoring run.
 
 ```sh
-python3 research/report/render_report.py \
+python3.11 -m venv /tmp/sentra-report-venv
+/tmp/sentra-report-venv/bin/python -m pip install -r backend/requirements-toolchain.txt
+/tmp/sentra-report-venv/bin/python -m pip install 'reportlab==4.4.9'
+/tmp/sentra-report-venv/bin/python research/report/render_report.py \
   --results research/report/pilot_results.json \
   --output-dir /tmp/sentra-report
 ```

@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { build, preview } from 'vite'
+import { noticeFilename, writeThirdPartyNotices } from '../build-notices.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const frontend = resolve(root, '..')
@@ -58,12 +59,13 @@ if (process.argv[2] === 'preview') {
   }
   await writeFile(resolve(output, '_headers'), `/*\n${Object.entries(headers).map(([k, v]) => `  ${k}: ${v}\n`).join('')}`)
   await writeFile(resolve(output, '_redirects'), '/scan /scan/ 301\n/research /research/ 301\n')
+  await writeThirdPartyNotices(output)
   const files = (await readdir(output, { recursive: true, withFileTypes: true }))
     .filter(file => file.isFile())
     .map(file => resolve(file.parentPath, file.name).slice(output.length + 1))
     .sort()
   const expected = new Set([
-    ...html, ...publicAssets, ...researchAssets.map(file => `research/${file}`), '_headers', '_redirects',
+    ...html, ...publicAssets, ...researchAssets.map(file => `research/${file}`), '_headers', '_redirects', noticeFilename,
   ])
   for (const file of expected) {
     if (!files.includes(file)) throw new Error(`Missing portfolio asset: ${file}`)
