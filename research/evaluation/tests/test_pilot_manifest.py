@@ -58,12 +58,12 @@ class PilotManifestTests(unittest.TestCase):
             "OWASP-PY-00415": ("securecookie", 614, "accepted", []),
             "OWASP-PY-00114": ("weakrand", 330, "accepted", [[47, 47]]),
             "OWASP-PY-00128": ("weakrand", 330, "accepted", []),
-            "OWASP-PY-00072": ('trustbound', 501, 'pending_review', [[49, 49]]),
-            "OWASP-PY-00070": ('trustbound', 501, 'pending_review', []),
-            "OWASP-PY-00497": ('trustbound', 501, 'pending_review', [[43, 43]]),
-            "OWASP-PY-00498": ('trustbound', 501, 'pending_review', []),
-            "OWASP-PY-00258": ('redirect', 601, 'pending_review', [[40, 40]]),
-            "OWASP-PY-00259": ('redirect', 601, 'pending_review', []),
+            "OWASP-PY-00072": ('trustbound', 501, 'accepted', [[49, 49]]),
+            "OWASP-PY-00070": ('trustbound', 501, 'accepted', []),
+            "OWASP-PY-00497": ('trustbound', 501, 'accepted', [[43, 43]]),
+            "OWASP-PY-00498": ('trustbound', 501, 'accepted', []),
+            "OWASP-PY-00258": ('redirect', 601, 'accepted', [[40, 40]]),
+            "OWASP-PY-00259": ('redirect', 601, 'accepted', []),
         }
         for case in CASES:
             with self.subTest(case=case["case_id"]):

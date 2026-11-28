@@ -100,3 +100,9 @@ families. Four reviewed pilot cases are accepted and six new cases
 are pending. Review representatives for CWE-501 and CWE-601 using the
 [consolidated register](research/datasets/held_out/candidate_register.md).
 Six real-world advisories were screened, with none admitted yet.
+
+The researcher independently confirmed all six CWE-501 and CWE-601
+annotations. Ten benchmark-defined cases are now accepted. Deeper static
+verification of the Flask CVE-2023-30861 release pair confirmed the source
+change, hashes, license, and input size. The pair remains outside the
+manifest pending scoring and context review.

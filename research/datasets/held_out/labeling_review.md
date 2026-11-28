@@ -64,3 +64,23 @@ a successful remember-me comparison protects a sensitive operation.
 Both observations are recorded separately from scored findings, without
 assigning a separate CWE. Each disposition applies only to the
 benchmark's randomness category.
+
+## Trust-boundary and redirect batch
+
+The researcher independently reviewed all six files. Each disposition
+and CWE matched the pinned OWASP expected-results CSV. All three positive
+spans matched the provisional manifest and the source statement.
+
+| Case | Accepted label and span | Researcher's source reasoning |
+|---|---|---|
+| OWASP-PY-00072 | CWE-501 positive, 49–49 | Cookie-controlled input becomes a session key. The file does not establish downstream trust or security impact. |
+| OWASP-PY-00497 | CWE-501 positive, 43–43 | A request-header value flows into the session user ID. The file does not establish how authorization uses it. |
+| OWASP-PY-00070 | Scoped CWE-501 negative, no span | The request value populates configuration key B. The session write reads the constant from key A. |
+| OWASP-PY-00498 | Scoped CWE-501 negative, no span | After the first list element is removed, the selected index contains the constant `moresafe`. The other path also uses a constant. |
+| OWASP-PY-00258 | CWE-601 positive, 40–40 | Form input reaches the redirect call without a destination check. This establishes the local flow. Deployment and downstream impact were outside the review. |
+| OWASP-PY-00259 | Scoped CWE-601 negative, no span | The constant condition evaluates to `232 > 200`, so the redirect argument is fixed. |
+
+Benchmark authority supplies the disposition and CWE. The independent
+source review confirms the flow or constant used at the target statement.
+The cases remain grouped by their original OWASP template family.
+[Pinned expected results](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/expectedresults-0.1.csv)

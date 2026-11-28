@@ -1,8 +1,8 @@
 # Held-out candidate register
 
-Ten OWASP cases are recorded. Four are accepted and six are pending
-independent review. Each status group is balanced by benchmark
-disposition. The corpus remains unfrozen.
+Ten OWASP cases are accepted after independent review. The batch
+contains five benchmark positives and five scoped negatives. The corpus
+remains unfrozen.
 
 All benchmark label authority comes from the pinned OWASP scoring
 contract. Group suffixes below are prefixed with `owasp-python-` in the
@@ -16,12 +16,12 @@ for each source.
 | [OWASP-PY-00415](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00415.py) | accepted | Scoped negative | 614 | None | securecookie-00 | Scoped to the Secure flag. Sensitivity and HTTPS are unverified for the positive. |
 | [OWASP-PY-00114](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00114.py) | accepted | Positive | 330 | 47–47 | weakrand-00 | Token display and protected-operation context are unscored. |
 | [OWASP-PY-00128](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00128.py) | accepted | Scoped negative | 330 | None | weakrand-00 | Token display and protected-operation context are unscored. |
-| [OWASP-PY-00258](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00258.py) | pending_review | Positive | 601 | 40–40 | redirect-00 | The file establishes the local control flow; deployment and any downstream impact are outside this annotation. |
-| [OWASP-PY-00259](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00259.py) | pending_review | Scoped negative | 601 | None | redirect-00 | The negative is scoped to destination control at this redirect. |
-| [OWASP-PY-00070](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00070.py) | pending_review | Scoped negative | 501 | None | trustbound-00 | The negative is scoped to request-derived data reaching the session write. |
-| [OWASP-PY-00072](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00072.py) | pending_review | Positive | 501 | 49–49 | trustbound-00 | The file does not show which session keys other code trusts. |
-| [OWASP-PY-00497](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00497.py) | pending_review | Positive | 501 | 43–43 | trustbound-00 | The file does not show a downstream authorization decision. |
-| [OWASP-PY-00498](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00498.py) | pending_review | Scoped negative | 501 | None | trustbound-00 | The negative is scoped to this session write. |
+| [OWASP-PY-00258](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00258.py) | accepted | Positive | 601 | 40–40 | redirect-00 | The file establishes the local control flow; deployment and any downstream impact are outside this annotation. |
+| [OWASP-PY-00259](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00259.py) | accepted | Scoped negative | 601 | None | redirect-00 | The negative is scoped to destination control at this redirect. |
+| [OWASP-PY-00070](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00070.py) | accepted | Scoped negative | 501 | None | trustbound-00 | The negative is scoped to request-derived data reaching the session write. |
+| [OWASP-PY-00072](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00072.py) | accepted | Positive | 501 | 49–49 | trustbound-00 | The file does not show which session keys other code trusts. |
+| [OWASP-PY-00497](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00497.py) | accepted | Positive | 501 | 43–43 | trustbound-00 | The file does not show a downstream authorization decision. |
+| [OWASP-PY-00498](https://github.com/OWASP-Benchmark/BenchmarkPython/blob/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00498.py) | accepted | Scoped negative | 501 | None | trustbound-00 | The negative is scoped to this session write. |
 
 ## Selection and review
 
