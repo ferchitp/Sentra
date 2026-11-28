@@ -45,3 +45,19 @@ match reason `related_cwe`. The original ratings were preserved.
 The pinned LLM reported HIGH severity in the standalone run and MEDIUM
 severity in the hybrid run. These are two observations from the same demo
 input.
+
+## Manual FastAPI verification
+
+The project author verified the local API through Swagger using the synthetic
+hardcoded password demonstration.
+
+| Check | Observed result |
+|---|---|
+| `GET /health` | HTTP 200 with `{"status":"ok"}` |
+| `POST /api/scan` in `bandit` mode | HTTP 200 with outcome `complete` |
+| Finding | One hardcoded password finding, CWE-259 |
+| Severity and confidence | LOW severity, MEDIUM confidence |
+| Bandit latency | Approximately 0.35 seconds |
+
+This was a manual functional check on a single local run. Bandit mode runs
+locally and used no paid API requests.

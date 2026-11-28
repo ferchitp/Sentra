@@ -34,7 +34,7 @@ class HybridResult:
     input_error: Literal["invalid_source", "source_too_large"] | None = None
 
 
-def _run_bandit(source: str, scan: Callable[[str], Sequence[Finding]]) -> BanditResult:
+def run_bandit(source: str, scan: Callable[[str], Sequence[Finding]]) -> BanditResult:
     started = perf_counter()
     try:
         findings = tuple(scan(source))
@@ -72,7 +72,7 @@ def analyze_python_source(
             "failed", perf_counter() - started, MatchingResult(()), input_error=input_error
         )
 
-    bandit = _run_bandit(source, bandit_scan)
+    bandit = run_bandit(source, bandit_scan)
     llm_started = perf_counter()
     llm_failure: Literal["execution_error"] | None = None
     try:

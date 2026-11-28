@@ -25,7 +25,25 @@ Can combining LLM-based code analysis with traditional static analysis improve s
    .venv/bin/python -m unittest discover -s backend/tests -v
    ```
 
-3. Read [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) before starting Phase 5.
+3. Read [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for the current checkpoint.
+
+## Run the local API
+
+From the project root, start the single-worker backend on loopback:
+
+```bash
+.venv/bin/python -m backend.app.main
+```
+
+Open [Swagger UI](http://127.0.0.1:8000/docs) or check
+[backend health](http://127.0.0.1:8000/health). Use `bandit` for a local scan.
+`llm` and `hybrid` require an `Idempotency-Key` header and can incur API
+charges. Reuse the same key when retrying the same submission.
+
+Phase 5 is complete. A manual Swagger check returned HTTP 200 for both health
+and a Bandit-only scan. The scan completed with one CWE-259 finding. See the
+[manual verification record](research/evaluation/preliminary_live_scan.md#manual-fastapi-verification).
+Phase 6 starts with review of the frontend plan.
 
 The offline suite runs Bandit locally and uses mocked LLM responses. For an
 approved live scan, set `OPENAI_API_KEY` privately in the current terminal.
