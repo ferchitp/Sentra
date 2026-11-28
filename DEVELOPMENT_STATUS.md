@@ -4,6 +4,10 @@ Phases 1 through 5 are complete for the prototype. The FastAPI backend passed
 offline tests and manual verification in Swagger. Phase 6 has started with the
 React, TypeScript, and Vite scaffold.
 
+Cinthia implemented `AnalysisModePicker.tsx` as a controlled radio group for
+Bandit, LLM, and Hybrid. Review confirmed all five component tests and the
+frontend build passed.
+
 | Phase | Completed work |
 |---|---|
 | 1. Project setup | Repository layout, Python 3.11 virtual environment, and local Git ignore rules. |
@@ -21,13 +25,10 @@ hybrid run combined their reports into one shared finding.
 
 1. Open the existing workspace and run the offline suite using the
    [README restart instructions](README.md#resume-development).
-2. Complete the mode picker exercise in
-   `frontend/src/features/scanner/AnalysisModePicker.tsx`. The practice page
-   starts in Bandit mode.
-3. From `frontend/`, run `npm test` and `npm run build`. The picker tests
-   expect the radio group supplied by the exercise.
-4. Review the picker together before building the landing page and scanner
-   dashboard or connecting to the backend.
+2. From `frontend/`, run `npm test` and `npm run build` to verify the picker
+   and frontend scaffold.
+3. Review the landing page before integrating the picker into the scanner
+   dashboard.
 
 The virtual environment is local in `.venv/`. Keep the existing budget ledger
 at `backend/.runtime/llm_budget.sqlite3` to preserve spending history. API keys,
