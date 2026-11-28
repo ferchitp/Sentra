@@ -1,9 +1,10 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { App } from './App'
 
 afterEach(() => {
   cleanup()
+  vi.unstubAllGlobals()
   window.history.replaceState(null, '', '/')
 })
 
@@ -22,10 +23,12 @@ describe('Sentra routes', () => {
       .toEqual(['/scan', '/scan', '/scan'])
   })
 
-  it('reserves a separate dashboard route with a link back to the overview', () => {
+  it('opens a separate dashboard route with a link back to the overview', async () => {
     window.history.replaceState(null, '', '/scan')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ status: 'ok' })))
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1, name: 'Scanner dashboard' })).toBeDefined()
-    expect(screen.getByRole('link', { name: 'Return to overview' }).getAttribute('href')).toBe('/')
+    expect(screen.getByRole('heading', { level: 1, name: 'Security scanner' })).toBeDefined()
+    expect(screen.getByRole('link', { name: 'Back to overview' }).getAttribute('href')).toBe('/')
+    expect(await screen.findByText('Backend connected')).toBeDefined()
   })
 })

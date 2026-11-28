@@ -43,7 +43,25 @@ charges. Reuse the same key when retrying the same submission.
 Phase 5 is complete. A manual Swagger check returned HTTP 200 for both health
 and a Bandit-only scan. The scan completed with one CWE-259 finding. See the
 [manual verification record](research/evaluation/preliminary_live_scan.md#manual-fastapi-verification).
-Phase 6 starts with review of the frontend plan.
+## Run the local frontend
+
+With the local API running, start Vite from the project root:
+
+```bash
+npm --prefix frontend ci
+npm --prefix frontend run dev
+```
+
+Open the [landing page](http://127.0.0.1:5173/) or the
+[scanner dashboard](http://127.0.0.1:5173/scan). To verify the integration
+locally, leave Bandit selected, load the synthetic example, and analyze it.
+LLM and Hybrid require explicit cloud consent before the browser submits the
+source. Frontend tests use mocked responses.
+
+```bash
+npm --prefix frontend test
+npm --prefix frontend run build
+```
 
 The offline suite runs Bandit locally and uses mocked LLM responses. For an
 approved live scan, set `OPENAI_API_KEY` privately in the current terminal.
