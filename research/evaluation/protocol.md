@@ -4,9 +4,23 @@
 
 Give each analysis mode the same case IDs and ground-truth labels. Each case
 contains the scan outcome and original predictions. Use one ground-truth
-label per independently confirmed occurrence, with a CWE and one or more
+label per accepted occurrence, with a CWE and one or more
 accepted one-based, inclusive line spans. An in-scope negative has no
 ground-truth occurrences. Resolve ambiguous labels before scoring.
+
+Record label authority for every case.
+
+- **Benchmark-defined.** Use the pinned benchmark scoring contract for the
+  disposition and CWE. Identify the accepted positive span in the pinned
+  source and document any security context the submitted file leaves
+  unverified. Keep negatives scoped to the benchmark category.
+- **Independently verified real-world.** Require advisory and source-code
+  evidence linking the affected and fixed revisions to the weakness.
+  Record the verified CWE and source span for the vulnerable revision
+  and substantiate the scoped negative label on the fixed revision.
+
+Keep related cases in the same split and retain their group ID. Cases
+pending review are ineligible for formal scoring.
 
 Supply predictions judged in scope under the same rules for all modes.
 Retain in-scope predictions even if the reported CWE is missing. Keep an
@@ -20,6 +34,10 @@ complete, partial, failed, and scored case counts. Coverage is scored
 cases divided by all requested cases. Partial and failed scans contribute
 to outcome counts and retain their original reports for separate analysis.
 A successfully completed scan with no predictions remains eligible.
+Report counts, metrics, and evaluation coverage separately for each
+label-authority group. Within each group, use the same completed-case
+intersection across modes and that group's requested cases as the
+coverage denominator.
 
 ## Matching
 
@@ -56,4 +74,3 @@ Aggregate counts across the scoring cohort before calculating ratios.
 A zero denominator is reported as undefined (`None` in Python). Render it
 as unavailable in any report. Later experiment reports should present
 exact and related-CWE metrics, counts, coverage, and latency separately.
-This stage uses invented fixtures and produces no empirical results.

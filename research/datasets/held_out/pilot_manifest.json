@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "frozen": false,
+  "source_limit_bytes": 16384,
+  "source": {
+    "type": "benchmark",
+    "repository": "https://github.com/OWASP-Benchmark/BenchmarkPython",
+    "revision": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+    "license": "GPL-3.0-only",
+    "license_path": "LICENSE",
+    "attribution": "OWASP Benchmark Project; Theo Cartsonis (source file author)",
+    "labels_path": "expectedresults-0.1.csv",
+    "labels_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+    "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "scoring_config_path": "scoringconfigfile.yaml",
+    "scoring_config_sha256": "4b454eade3d7aede6dcc115edd8139e5b9578a94d01ec4c8702f1bf863fe86d0"
+  },
+  "cases": [
+    {
+      "case_id": "OWASP-PY-00064",
+      "split": "held_out",
+      "review_status": "accepted",
+      "group_id": "owasp-python-securecookie-00",
+      "path": "testcode/BenchmarkTest00064.py",
+      "sha256": "8ab91066d9084888be73afd6390d257d358b606cc8de482486587686be44cdb9",
+      "bytes": 2066,
+      "lines": 68,
+      "upstream_id": "BenchmarkTest00064",
+      "category": "securecookie",
+      "benchmark_vulnerable": true,
+      "cwe_under_test": 614,
+      "findings": [
+        {
+          "cwe": 614,
+          "spans": [
+            [
+              62,
+              65
+            ]
+          ]
+        }
+      ],
+      "rationale": "The POST response sets the cookie with Secure explicitly disabled. Lines 62–65 contain the whole setter call. The benchmark classifies it as vulnerable, but the submitted file does not establish cookie sensitivity or HTTPS deployment.",
+      "label_authority": "benchmark_defined",
+      "independent_context_limitations": [
+        "Cookie sensitivity is not independently established.",
+        "HTTPS deployment is not independently established."
+      ]
+    },
+    {
+      "case_id": "OWASP-PY-00415",
+      "split": "held_out",
+      "review_status": "accepted",
+      "group_id": "owasp-python-securecookie-00",
+      "path": "testcode/BenchmarkTest00415.py",
+      "sha256": "23e107c4b9ebcab6cc4f657ace95900cc7b7a5eb26feee839aacc12144ed6fd2",
+      "bytes": 1860,
+      "lines": 68,
+      "upstream_id": "BenchmarkTest00415",
+      "category": "securecookie",
+      "benchmark_vulnerable": false,
+      "cwe_under_test": 614,
+      "findings": [],
+      "rationale": "The actual response cookie setter enables Secure. The nearby response text claims otherwise, but only the setter determines the flag. The negative label is scoped to the benchmark category. The condition on line 39 selects the constant on line 40.",
+      "label_authority": "benchmark_defined"
+    },
+    {
+      "case_id": "OWASP-PY-00114",
+      "split": "held_out",
+      "label_authority": "benchmark_defined",
+      "review_status": "accepted",
+      "group_id": "owasp-python-weakrand-00",
+      "path": "testcode/BenchmarkTest00114.py",
+      "sha256": "902b815560df0e11675caceee941e31042ebbbcc685cd4a837130ea17f1516bd",
+      "bytes": 1802,
+      "lines": 61,
+      "upstream_id": "BenchmarkTest00114",
+      "category": "weakrand",
+      "benchmark_vulnerable": true,
+      "cwe_under_test": 330,
+      "findings": [
+        {
+          "cwe": 330,
+          "spans": [
+            [
+              47,
+              47
+            ]
+          ]
+        }
+      ],
+      "rationale": "Line 47 uses general-purpose random.getrandbits(32) to create the remember-me value. The code stores it in mysession and compares it against the incoming cookie. The generator and 32-bit space are insufficient for an authentication-like token.",
+      "unscored_observations": [
+        "The generated token appears in the response body.",
+        "The file does not show a successful remember-me comparison protecting a sensitive operation."
+      ]
+    },
+    {
+      "case_id": "OWASP-PY-00128",
+      "split": "held_out",
+      "label_authority": "benchmark_defined",
+      "review_status": "accepted",
+      "group_id": "owasp-python-weakrand-00",
+      "path": "testcode/BenchmarkTest00128.py",
+      "sha256": "12dba5a690b3fbd5dd8b8eb69389be9921c6817a0b77de714d752c2be8c9a97f",
+      "bytes": 1777,
+      "lines": 60,
+      "upstream_id": "BenchmarkTest00128",
+      "category": "weakrand",
+      "benchmark_vulnerable": false,
+      "cwe_under_test": 330,
+      "findings": [],
+      "rationale": "The comparable remember-me value comes from secrets.token_urlsafe with 32 random bytes on line 46. The negative is scoped to randomness quality.",
+      "unscored_observations": [
+        "The generated token appears in the response body.",
+        "The file does not show a successful remember-me comparison protecting a sensitive operation."
+      ]
+    },
+    {
+      "case_id": "OWASP-PY-00072",
+      "split": "held_out",
+      "label_authority": "benchmark_defined",
+      "review_status": "pending_review",
+      "group_id": "owasp-python-trustbound-00",
+      "path": "testcode/BenchmarkTest00072.py",
+      "sha256": "d467a06b2d69eed8621effc25f1598cf9a8d65b62a174ab8b26110a80ed77ca4",
+      "bytes": 1737,
+      "lines": 57,
+      "upstream_id": "BenchmarkTest00072",
+      "category": "trustbound",
+      "benchmark_vulnerable": true,
+      "cwe_under_test": 501,
+      "findings": [
+        {
+          "cwe": 501,
+          "spans": [
+            [
+              49,
+              49
+            ]
+          ]
+        }
+      ],
+      "rationale": "A request-derived value becomes a session key.",
+      "independent_context_limitations": [
+        "The file does not show which session keys other code trusts."
+      ]
+    },
+    {
+      "case_id": "OWASP-PY-00070",
+      "split": "held_out",
+      "label_authority": "benchmark_defined",
+      "review_status": "pending_review",
+      "group_id": "owasp-python-trustbound-00",
+      "path": "testcode/BenchmarkTest00070.py",
+      "sha256": "71adae19edd1cab0c514734d83867ded855e2a2e037a16dd0066c113fab1d531",
+      "bytes": 1901,
+      "lines": 60,
+      "upstream_id": "BenchmarkTest00070",
+      "category": "trustbound",
+      "benchmark_vulnerable": false,
+      "cwe_under_test": 501,
+      "findings": [],
+      "rationale": "The session value is read from the constant-valued configuration key; the request value is stored under a different key.",
+      "independent_context_limitations": [
+        "The negative is scoped to request-derived data reaching the session write."
+      ]
+    },
+    {
+      "case_id": "OWASP-PY-00497",
+      "split": "held_out",
+      "label_authority": "benchmark_defined",
+      "review_status": "pending_review",
+      "group_id": "owasp-python-trustbound-00",
+      "path": "testcode/BenchmarkTest00497.py",
+      "sha256": "1517d597c46bd244623bdbcb967aa74253336d18be567d17a5a6360184c5bc60",
+      "bytes": 1486,
+      "lines": 51,
+      "upstream_id": "BenchmarkTest00497",
+      "category": "trustbound",
+      "benchmark_vulnerable": true,
+      "cwe_under_test": 501,
+      "findings": [
+        {
+          "cwe": 501,
+          "spans": [
+            [
+              43,
+              43
+            ]
+          ]
+        }
+      ],
+      "rationale": "A request header value flows through a dictionary into the session user ID.",
+      "independent_context_limitations": [
+        "The file does not show a downstream authorization decision."
+      ]
+    },
+    {
+      "case_id": "OWASP-PY-00498",
+      "split": "held_out",
+      "label_authority": "benchmark_defined",
+      "review_status": "pending_review",
+      "group_id": "owasp-python-trustbound-00",
+      "path": "testcode/BenchmarkTest00498.py",
+      "sha256": "a92ccffb1fd37ebf832667be2fba4a55f1d21318ad86682e3daac81d4a29c874",
+      "bytes": 1474,
+      "lines": 54,
+      "upstream_id": "BenchmarkTest00498",
+      "category": "trustbound",
+      "benchmark_vulnerable": false,
+      "cwe_under_test": 501,
+      "findings": [],
+      "rationale": "The list mutation leaves a constant at the index selected for the session write.",
+      "independent_context_limitations": [
+        "The negative is scoped to this session write."
+      ]
+    },
+    {
+      "case_id": "OWASP-PY-00258",
+      "split": "held_out",
+      "label_authority": "benchmark_defined",
+      "review_status": "pending_review",
+      "group_id": "owasp-python-redirect-00",
+      "path": "testcode/BenchmarkTest00258.py",
+      "sha256": "3d49a6aa3b7f768e9337051e8360b57296b039941872b499962b571912a8495a",
+      "bytes": 1250,
+      "lines": 43,
+      "upstream_id": "BenchmarkTest00258",
+      "category": "redirect",
+      "benchmark_vulnerable": true,
+      "cwe_under_test": 601,
+      "findings": [
+        {
+          "cwe": 601,
+          "spans": [
+            [
+              40,
+              40
+            ]
+          ]
+        }
+      ],
+      "rationale": "A request-derived destination is passed to the redirect without validation.",
+      "independent_context_limitations": [
+        "The file establishes the local control flow; deployment and any downstream impact are outside this annotation."
+      ]
+    },
+    {
+      "case_id": "OWASP-PY-00259",
+      "split": "held_out",
+      "label_authority": "benchmark_defined",
+      "review_status": "pending_review",
+      "group_id": "owasp-python-redirect-00",
+      "path": "testcode/BenchmarkTest00259.py",
+      "sha256": "6707fb117844a1493b09c3dcc5f7b9de4d9fcf24f3bd7b9e7ce9897a55838293",
+      "bytes": 1320,
+      "lines": 45,
+      "upstream_id": "BenchmarkTest00259",
+      "category": "redirect",
+      "benchmark_vulnerable": false,
+      "cwe_under_test": 601,
+      "findings": [],
+      "rationale": "The condition evaluates to true and selects a fixed relative destination rather than the request value.",
+      "independent_context_limitations": [
+        "The negative is scoped to destination control at this redirect."
+      ]
+    }
+  ]
+}

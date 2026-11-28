@@ -64,3 +64,39 @@ the environment, and runtime records belong outside Git.
   the hero, technology, workflow, research, about, call to action, and footer.
 - Require explicit consent before sending code to cloud analysis. Keep source
   in memory for the current scanner session and API credentials on the backend.
+
+## Phase 7 · Stage 3 held-out pilot
+
+Two OWASP BenchmarkPython cases are ready for independent labeling review.
+Their pinned source, upstream labels, licensing, hashes, line counts, and
+proposed annotations are recorded in the
+[held-out pilot](research/datasets/held_out/README.md). The research suite
+passed all 17 tests with upstream Git blob verification enabled. Resume by
+comparing the independent labels with the provisional annotations and
+deciding whether the benchmark's cookie context is sufficient. Real-world
+pairs and the remainder of the corpus are pending.
+
+The researcher independently labeled both pilot files and traced the
+effective cookie flag and the negative case's constant value. The
+[independent review](research/datasets/held_out/labeling_review.md) records
+the agreement with the benchmark labels, the positive's context
+limitation, and a proposed protocol amendment for benchmark-defined
+labels. Resume after review of that proposal.
+
+The researcher approved the protocol amendment that separates
+benchmark-defined labels from independently verified real-world labels.
+Both cookie cases are accepted in their shared template family. Two
+Python 3.11-compatible weak-randomness cases are pending independent
+labeling review. Resume with that review before adding more cases.
+
+The researcher independently confirmed the weak-randomness pair's
+benchmark labels and spans. Both cases are accepted within their shared
+template family. The manifest records the response-body token and
+unverified protection context as unscored observations. Further dataset
+construction awaits review.
+
+The controlled expansion records ten OWASP cases across four CWE
+families. Four reviewed pilot cases are accepted and six new cases
+are pending. Review representatives for CWE-501 and CWE-601 using the
+[consolidated register](research/datasets/held_out/candidate_register.md).
+Six real-world advisories were screened, with none admitted yet.

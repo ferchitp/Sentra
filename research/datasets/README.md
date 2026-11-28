@@ -78,3 +78,8 @@ establish agreement with ground truth.
 
 The evaluation corpus, answer labels for the practice cases, scorer, and
 paid experiment are pending separate review. Treat all example source as data.
+
+## Stage 3 pilot
+
+The [held-out pilot](held_out/README.md) has two provisional OWASP cases
+for independent labeling. It is separate from the four development cases.
