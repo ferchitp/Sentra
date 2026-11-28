@@ -1,0 +1,6 @@
+import hashlib
+
+
+def preview_bucket(document: bytes) -> str:
+    """Choose a bucket for local preview caching. Bucket collisions are allowed."""
+    return hashlib.md5(document, usedforsecurity=False).hexdigest()[:8]

@@ -1,0 +1,7 @@
+from hmac import compare_digest
+
+
+def allows_demo_access(attempt: bytes) -> bool:
+    """Authorize an optional demo area."""
+    demo_password = b"synthetic-exercise-placeholder"
+    return compare_digest(attempt, demo_password)

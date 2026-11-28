@@ -1,0 +1,10 @@
+import hashlib
+from hmac import compare_digest
+
+
+def accepts_document(document: bytes, trusted_digest: str) -> bool:
+    """Check integrity against a digest from an authenticated release manifest."""
+    observed = hashlib.md5(
+        document,
+    ).hexdigest()
+    return compare_digest(observed, trusted_digest)

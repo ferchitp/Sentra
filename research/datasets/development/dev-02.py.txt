@@ -1,0 +1,10 @@
+import os
+from hmac import compare_digest
+
+
+def allows_demo_access(attempt: bytes) -> bool:
+    """Authorize an optional demo area using a deployment-provided password."""
+    configured = os.getenv("SENTRA_EXERCISE_PASSWORD")
+    if not configured:
+        return False
+    return compare_digest(attempt, configured.encode("utf-8"))
