@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="492" height="157" preserveAspectRatio="xMinYMin meet" viewBox="0 0 492 157" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>API cost and planning envelope</title>
+	<desc>Three bars show usage-based cost, estimated reservation and approved planning ceiling.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="492" height="157"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-157)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="0" y="130" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,260) scale(1,-1)">Usage-based cost</text>
+			<rect x="145" y="126" width="18.354015000000004" height="14" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="171.354015" y="129" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,258) scale(1,-1)">$0.01555425</text>
+			<text x="0" y="94" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,188) scale(1,-1)">Estimated reservation</text>
+			<rect x="145" y="90" width="109.94709" height="14" style="stroke: rgb(13%,34%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,34%,54%); fill-rule: evenodd;"/>
+			<text x="262.94709" y="93" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,186) scale(1,-1)">$0.09317550</text>
+			<text x="0" y="58" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,116) scale(1,-1)">Planning ceiling</text>
+			<rect x="145" y="54" width="295.0" height="14" style="stroke: rgb(6%,7%,26%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="448.0" y="57" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,114) scale(1,-1)">$0.25</text>
+			<path d="M 145,38 L 145,34 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="134.3665" y="21" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,42) scale(1,-1)">$0.00</text>
+			<path d="M 204,38 L 204,34 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="193.3665" y="21" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,42) scale(1,-1)">$0.05</text>
+			<path d="M 263,38 L 263,34 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="252.3665" y="21" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,42) scale(1,-1)">$0.10</text>
+			<path d="M 322,38 L 322,34 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="311.3665" y="21" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,42) scale(1,-1)">$0.15</text>
+			<path d="M 381,38 L 381,34 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="370.3665" y="21" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,42) scale(1,-1)">$0.20</text>
+			<path d="M 440,38 L 440,34 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="429.3665" y="21" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,42) scale(1,-1)">$0.25</text>
+			<path d="M 145,38 L 440,38 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="272.399" y="5" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,10) scale(1,-1)">US dollars</text>
+		</g>
+	</g>
+</svg>

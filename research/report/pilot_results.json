@@ -1,0 +1,1218 @@
+{
+  "api_cost_nanodollars": {
+    "planning_ceiling": 250000000,
+    "reported": 15554250,
+    "reservation": 93175500
+  },
+  "api_usage": {
+    "cached_input_tokens": 0,
+    "input_tokens": 10131,
+    "output_tokens": 1768
+  },
+  "cases": [
+    {
+      "case_id": "OAUTHLIB-3.3.1",
+      "ground_truth_occurrences": [
+        {
+          "cwe": "CWE-208",
+          "exact": {
+            "bandit": false,
+            "hybrid": false,
+            "llm": false
+          },
+          "related": {
+            "bandit": false,
+            "hybrid": false,
+            "llm": false
+          },
+          "spans": [
+            [
+              47,
+              49
+            ]
+          ]
+        },
+        {
+          "cwe": "CWE-208",
+          "exact": {
+            "bandit": false,
+            "hybrid": false,
+            "llm": false
+          },
+          "related": {
+            "bandit": false,
+            "hybrid": false,
+            "llm": false
+          },
+          "spans": [
+            [
+              61,
+              61
+            ]
+          ]
+        }
+      ],
+      "group_id": "oauthlib-cve-2026-49265",
+      "hybrid_origin_counts": {},
+      "label_authority": "independently_verified_real_world",
+      "latency_seconds": {
+        "bandit": 0.17293579096440226,
+        "hybrid_reconstructed": 2.4150233329855837,
+        "llm": 2.241812749998644,
+        "matching_overhead": 0.00027479202253744006
+      },
+      "outcome_by_mode": {
+        "bandit": "complete",
+        "hybrid": "complete",
+        "llm": "complete"
+      },
+      "raw_prediction_count": {
+        "bandit": 0,
+        "hybrid": 0,
+        "llm": 0
+      },
+      "scoring_by_mode": {
+        "bandit": {
+          "exact": {
+            "false_negatives": 2,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 2,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "hybrid": {
+          "exact": {
+            "false_negatives": 2,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 2,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "llm": {
+          "exact": {
+            "false_negatives": 2,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 2,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        }
+      }
+    },
+    {
+      "case_id": "OAUTHLIB-4.0.0",
+      "ground_truth_occurrences": [],
+      "group_id": "oauthlib-cve-2026-49265",
+      "hybrid_origin_counts": {},
+      "label_authority": "independently_verified_real_world",
+      "latency_seconds": {
+        "bandit": 0.13360399997327477,
+        "hybrid_reconstructed": 1.1084579159505665,
+        "llm": 0.9748222079942934,
+        "matching_overhead": 3.170798299834132e-05
+      },
+      "outcome_by_mode": {
+        "bandit": "complete",
+        "hybrid": "complete",
+        "llm": "complete"
+      },
+      "raw_prediction_count": {
+        "bandit": 0,
+        "hybrid": 0,
+        "llm": 0
+      },
+      "scoring_by_mode": {
+        "bandit": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "hybrid": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "llm": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        }
+      }
+    },
+    {
+      "case_id": "OWASP-PY-00064",
+      "ground_truth_occurrences": [
+        {
+          "cwe": "CWE-614",
+          "exact": {
+            "bandit": false,
+            "hybrid": true,
+            "llm": true
+          },
+          "related": {
+            "bandit": false,
+            "hybrid": true,
+            "llm": true
+          },
+          "spans": [
+            [
+              62,
+              65
+            ]
+          ]
+        }
+      ],
+      "group_id": "owasp-python-securecookie-00",
+      "hybrid_origin_counts": {
+        "llm_only": 2
+      },
+      "label_authority": "benchmark_defined",
+      "latency_seconds": {
+        "bandit": 0.1507706250413321,
+        "hybrid_reconstructed": 1.7710654580732808,
+        "llm": 1.6202281250152737,
+        "matching_overhead": 6.670801667496562e-05
+      },
+      "outcome_by_mode": {
+        "bandit": "complete",
+        "hybrid": "complete",
+        "llm": "complete"
+      },
+      "raw_prediction_count": {
+        "bandit": 0,
+        "hybrid": 2,
+        "llm": 2
+      },
+      "scoring_by_mode": {
+        "bandit": {
+          "exact": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "hybrid": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 1,
+            "true_positives": 1
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 1,
+            "true_positives": 1
+          }
+        },
+        "llm": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 1,
+            "true_positives": 1
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 1,
+            "true_positives": 1
+          }
+        }
+      }
+    },
+    {
+      "case_id": "OWASP-PY-00070",
+      "ground_truth_occurrences": [],
+      "group_id": "owasp-python-trustbound-00",
+      "hybrid_origin_counts": {
+        "llm_only": 1
+      },
+      "label_authority": "benchmark_defined",
+      "latency_seconds": {
+        "bandit": 0.17685595800867304,
+        "hybrid_reconstructed": 2.161136417009402,
+        "llm": 1.9842262919992208,
+        "matching_overhead": 5.416700150817633e-05
+      },
+      "outcome_by_mode": {
+        "bandit": "complete",
+        "hybrid": "complete",
+        "llm": "complete"
+      },
+      "raw_prediction_count": {
+        "bandit": 0,
+        "hybrid": 1,
+        "llm": 1
+      },
+      "scoring_by_mode": {
+        "bandit": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "hybrid": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "llm": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        }
+      }
+    },
+    {
+      "case_id": "OWASP-PY-00072",
+      "ground_truth_occurrences": [
+        {
+          "cwe": "CWE-501",
+          "exact": {
+            "bandit": false,
+            "hybrid": false,
+            "llm": false
+          },
+          "related": {
+            "bandit": false,
+            "hybrid": false,
+            "llm": false
+          },
+          "spans": [
+            [
+              49,
+              49
+            ]
+          ]
+        }
+      ],
+      "group_id": "owasp-python-trustbound-00",
+      "hybrid_origin_counts": {
+        "llm_only": 2
+      },
+      "label_authority": "benchmark_defined",
+      "latency_seconds": {
+        "bandit": 0.1388900420279242,
+        "hybrid_reconstructed": 2.3998049170477316,
+        "llm": 2.260815832996741,
+        "matching_overhead": 9.904202306643128e-05
+      },
+      "outcome_by_mode": {
+        "bandit": "complete",
+        "hybrid": "complete",
+        "llm": "complete"
+      },
+      "raw_prediction_count": {
+        "bandit": 0,
+        "hybrid": 2,
+        "llm": 2
+      },
+      "scoring_by_mode": {
+        "bandit": {
+          "exact": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "hybrid": {
+          "exact": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "llm": {
+          "exact": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        }
+      }
+    },
+    {
+      "case_id": "OWASP-PY-00114",
+      "ground_truth_occurrences": [
+        {
+          "cwe": "CWE-330",
+          "exact": {
+            "bandit": true,
+            "hybrid": true,
+            "llm": false
+          },
+          "related": {
+            "bandit": true,
+            "hybrid": true,
+            "llm": false
+          },
+          "spans": [
+            [
+              47,
+              47
+            ]
+          ]
+        }
+      ],
+      "group_id": "owasp-python-weakrand-00",
+      "hybrid_origin_counts": {
+        "bandit_only": 1,
+        "llm_only": 2
+      },
+      "label_authority": "benchmark_defined",
+      "latency_seconds": {
+        "bandit": 0.15311933297198266,
+        "hybrid_reconstructed": 2.52924141602125,
+        "llm": 2.3722592500271276,
+        "matching_overhead": 0.0038628330221399665
+      },
+      "outcome_by_mode": {
+        "bandit": "complete",
+        "hybrid": "complete",
+        "llm": "complete"
+      },
+      "raw_prediction_count": {
+        "bandit": 1,
+        "hybrid": 3,
+        "llm": 2
+      },
+      "scoring_by_mode": {
+        "bandit": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 1
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 1
+          }
+        },
+        "hybrid": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 1
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 1
+          }
+        },
+        "llm": {
+          "exact": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        }
+      }
+    },
+    {
+      "case_id": "OWASP-PY-00128",
+      "ground_truth_occurrences": [],
+      "group_id": "owasp-python-weakrand-00",
+      "hybrid_origin_counts": {
+        "llm_only": 1
+      },
+      "label_authority": "benchmark_defined",
+      "latency_seconds": {
+        "bandit": 0.14836783398641273,
+        "hybrid_reconstructed": 1.7867057510302402,
+        "llm": 1.6382865420309827,
+        "matching_overhead": 5.137501284480095e-05
+      },
+      "outcome_by_mode": {
+        "bandit": "complete",
+        "hybrid": "complete",
+        "llm": "complete"
+      },
+      "raw_prediction_count": {
+        "bandit": 0,
+        "hybrid": 1,
+        "llm": 1
+      },
+      "scoring_by_mode": {
+        "bandit": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "hybrid": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "llm": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        }
+      }
+    },
+    {
+      "case_id": "OWASP-PY-00258",
+      "ground_truth_occurrences": [
+        {
+          "cwe": "CWE-601",
+          "exact": {
+            "bandit": false,
+            "hybrid": true,
+            "llm": true
+          },
+          "related": {
+            "bandit": false,
+            "hybrid": true,
+            "llm": true
+          },
+          "spans": [
+            [
+              40,
+              40
+            ]
+          ]
+        }
+      ],
+      "group_id": "owasp-python-redirect-00",
+      "hybrid_origin_counts": {
+        "llm_only": 1
+      },
+      "label_authority": "benchmark_defined",
+      "latency_seconds": {
+        "bandit": 0.14909974997863173,
+        "hybrid_reconstructed": 1.7405582489445806,
+        "llm": 1.5914210409973748,
+        "matching_overhead": 3.7457968574017286e-05
+      },
+      "outcome_by_mode": {
+        "bandit": "complete",
+        "hybrid": "complete",
+        "llm": "complete"
+      },
+      "raw_prediction_count": {
+        "bandit": 0,
+        "hybrid": 1,
+        "llm": 1
+      },
+      "scoring_by_mode": {
+        "bandit": {
+          "exact": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "hybrid": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 1
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 1
+          }
+        },
+        "llm": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 1
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 1
+          }
+        }
+      }
+    },
+    {
+      "case_id": "OWASP-PY-00259",
+      "ground_truth_occurrences": [],
+      "group_id": "owasp-python-redirect-00",
+      "hybrid_origin_counts": {
+        "llm_only": 1
+      },
+      "label_authority": "benchmark_defined",
+      "latency_seconds": {
+        "bandit": 0.1365654999972321,
+        "hybrid_reconstructed": 2.019986458006315,
+        "llm": 1.883376749989111,
+        "matching_overhead": 4.4208019971847534e-05
+      },
+      "outcome_by_mode": {
+        "bandit": "complete",
+        "hybrid": "complete",
+        "llm": "complete"
+      },
+      "raw_prediction_count": {
+        "bandit": 0,
+        "hybrid": 1,
+        "llm": 1
+      },
+      "scoring_by_mode": {
+        "bandit": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "hybrid": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 1,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 1,
+            "true_positives": 0
+          }
+        },
+        "llm": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 1,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 1,
+            "true_positives": 0
+          }
+        }
+      }
+    },
+    {
+      "case_id": "OWASP-PY-00415",
+      "ground_truth_occurrences": [],
+      "group_id": "owasp-python-securecookie-00",
+      "hybrid_origin_counts": {
+        "llm_only": 1
+      },
+      "label_authority": "benchmark_defined",
+      "latency_seconds": {
+        "bandit": 0.13348958297865465,
+        "hybrid_reconstructed": 1.8741907909861766,
+        "llm": 1.7406520830118097,
+        "matching_overhead": 4.9124995712190866e-05
+      },
+      "outcome_by_mode": {
+        "bandit": "complete",
+        "hybrid": "complete",
+        "llm": "complete"
+      },
+      "raw_prediction_count": {
+        "bandit": 0,
+        "hybrid": 1,
+        "llm": 1
+      },
+      "scoring_by_mode": {
+        "bandit": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "hybrid": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "llm": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        }
+      }
+    },
+    {
+      "case_id": "OWASP-PY-00497",
+      "ground_truth_occurrences": [
+        {
+          "cwe": "CWE-501",
+          "exact": {
+            "bandit": false,
+            "hybrid": false,
+            "llm": false
+          },
+          "related": {
+            "bandit": false,
+            "hybrid": false,
+            "llm": false
+          },
+          "spans": [
+            [
+              43,
+              43
+            ]
+          ]
+        }
+      ],
+      "group_id": "owasp-python-trustbound-00",
+      "hybrid_origin_counts": {
+        "llm_only": 2
+      },
+      "label_authority": "benchmark_defined",
+      "latency_seconds": {
+        "bandit": 0.14308929204707965,
+        "hybrid_reconstructed": 2.184133585076779,
+        "llm": 2.0409685840131715,
+        "matching_overhead": 7.570901652798057e-05
+      },
+      "outcome_by_mode": {
+        "bandit": "complete",
+        "hybrid": "complete",
+        "llm": "complete"
+      },
+      "raw_prediction_count": {
+        "bandit": 0,
+        "hybrid": 2,
+        "llm": 2
+      },
+      "scoring_by_mode": {
+        "bandit": {
+          "exact": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "hybrid": {
+          "exact": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "llm": {
+          "exact": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 1,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        }
+      }
+    },
+    {
+      "case_id": "OWASP-PY-00498",
+      "ground_truth_occurrences": [],
+      "group_id": "owasp-python-trustbound-00",
+      "hybrid_origin_counts": {
+        "llm_only": 1
+      },
+      "label_authority": "benchmark_defined",
+      "latency_seconds": {
+        "bandit": 0.32653424999443814,
+        "hybrid_reconstructed": 1.6540577079285868,
+        "llm": 1.3274757079780102,
+        "matching_overhead": 4.7749956138432026e-05
+      },
+      "outcome_by_mode": {
+        "bandit": "complete",
+        "hybrid": "complete",
+        "llm": "complete"
+      },
+      "raw_prediction_count": {
+        "bandit": 0,
+        "hybrid": 1,
+        "llm": 1
+      },
+      "scoring_by_mode": {
+        "bandit": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "hybrid": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        },
+        "llm": {
+          "exact": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          },
+          "related": {
+            "false_negatives": 0,
+            "false_positives": 0,
+            "true_positives": 0
+          }
+        }
+      }
+    }
+  ],
+  "experiment_checkpoint": "148fd8f39041d588cac59ca01243dfaf6688004b",
+  "manifest_sha256": "e8a8f7dc01f8194c4d51b5bd82cb899f0332a42cab2de77f52ae723c93565ec2",
+  "outcome_counts": {
+    "bandit": {
+      "complete": 12,
+      "failed": 0,
+      "partial": 0
+    },
+    "hybrid": {
+      "complete": 12,
+      "failed": 0,
+      "partial": 0
+    },
+    "llm": {
+      "complete": 12,
+      "failed": 0,
+      "partial": 0
+    }
+  },
+  "raw_prediction_counts": {
+    "bandit": 1,
+    "hybrid": 15,
+    "llm": 14
+  },
+  "runtime": {
+    "bandit": "1.9.4",
+    "cwe_relationships": "1.0.0",
+    "matcher": "1.0.0",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "openai": "3.60.0",
+    "output_tokens": 1024,
+    "prompt": "1.0.0",
+    "python": "3.11.2",
+    "source_limit_bytes": 16384,
+    "timeout_seconds": 30.0
+  },
+  "scan_counts": {
+    "bandit": 12,
+    "hybrid_additional_requests": 0,
+    "llm_requests": 12
+  },
+  "schema_version": 1,
+  "scoring_protocol_sha256": "323251b81c62c062f300d6754a28f2245504200e47269954bb4c8cf1163e70d7",
+  "scoring_scope": "admitted_cwes_and_direct_relations_or_missing",
+  "strata": {
+    "benchmark_defined": {
+      "common_completed_cases": 10,
+      "median_latency_seconds": {
+        "bandit": 0.14873379198252223,
+        "hybrid_reconstructed": 1.9470886244962458,
+        "llm": 1.8120144165004604
+      },
+      "modes": {
+        "bandit": {
+          "out_of_scope_prediction_count": 0,
+          "scoring": {
+            "exact": {
+              "case_false_positive_rate": 0.0,
+              "complete_cases": 10,
+              "coverage": 1.0,
+              "f1": 0.3333333333333333,
+              "failed_cases": 0,
+              "false_negatives": 4,
+              "false_positive_cases": 0,
+              "false_positives": 0,
+              "mode": "exact",
+              "negative_cases": 5,
+              "partial_cases": 0,
+              "precision": 1.0,
+              "recall": 0.2,
+              "scored_cases": 10,
+              "total_cases": 10,
+              "true_positives": 1
+            },
+            "related": {
+              "case_false_positive_rate": 0.0,
+              "complete_cases": 10,
+              "coverage": 1.0,
+              "f1": 0.3333333333333333,
+              "failed_cases": 0,
+              "false_negatives": 4,
+              "false_positive_cases": 0,
+              "false_positives": 0,
+              "mode": "related",
+              "negative_cases": 5,
+              "partial_cases": 0,
+              "precision": 1.0,
+              "recall": 0.2,
+              "scored_cases": 10,
+              "total_cases": 10,
+              "true_positives": 1
+            }
+          }
+        },
+        "hybrid": {
+          "out_of_scope_prediction_count": 10,
+          "scoring": {
+            "exact": {
+              "case_false_positive_rate": 0.2,
+              "complete_cases": 10,
+              "coverage": 1.0,
+              "f1": 0.6,
+              "failed_cases": 0,
+              "false_negatives": 2,
+              "false_positive_cases": 1,
+              "false_positives": 2,
+              "mode": "exact",
+              "negative_cases": 5,
+              "partial_cases": 0,
+              "precision": 0.6,
+              "recall": 0.6,
+              "scored_cases": 10,
+              "total_cases": 10,
+              "true_positives": 3
+            },
+            "related": {
+              "case_false_positive_rate": 0.2,
+              "complete_cases": 10,
+              "coverage": 1.0,
+              "f1": 0.6,
+              "failed_cases": 0,
+              "false_negatives": 2,
+              "false_positive_cases": 1,
+              "false_positives": 2,
+              "mode": "related",
+              "negative_cases": 5,
+              "partial_cases": 0,
+              "precision": 0.6,
+              "recall": 0.6,
+              "scored_cases": 10,
+              "total_cases": 10,
+              "true_positives": 3
+            }
+          }
+        },
+        "llm": {
+          "out_of_scope_prediction_count": 10,
+          "scoring": {
+            "exact": {
+              "case_false_positive_rate": 0.2,
+              "complete_cases": 10,
+              "coverage": 1.0,
+              "f1": 0.4444444444444444,
+              "failed_cases": 0,
+              "false_negatives": 3,
+              "false_positive_cases": 1,
+              "false_positives": 2,
+              "mode": "exact",
+              "negative_cases": 5,
+              "partial_cases": 0,
+              "precision": 0.5,
+              "recall": 0.4,
+              "scored_cases": 10,
+              "total_cases": 10,
+              "true_positives": 2
+            },
+            "related": {
+              "case_false_positive_rate": 0.2,
+              "complete_cases": 10,
+              "coverage": 1.0,
+              "f1": 0.4444444444444444,
+              "failed_cases": 0,
+              "false_negatives": 3,
+              "false_positive_cases": 1,
+              "false_positives": 2,
+              "mode": "related",
+              "negative_cases": 5,
+              "partial_cases": 0,
+              "precision": 0.5,
+              "recall": 0.4,
+              "scored_cases": 10,
+              "total_cases": 10,
+              "true_positives": 2
+            }
+          }
+        }
+      }
+    },
+    "independently_verified_real_world": {
+      "common_completed_cases": 2,
+      "median_latency_seconds": {
+        "bandit": 0.1532698954688385,
+        "hybrid_reconstructed": 1.7617406244680751,
+        "llm": 1.6083174789964687
+      },
+      "modes": {
+        "bandit": {
+          "out_of_scope_prediction_count": 0,
+          "scoring": {
+            "exact": {
+              "case_false_positive_rate": 0.0,
+              "complete_cases": 2,
+              "coverage": 1.0,
+              "f1": 0.0,
+              "failed_cases": 0,
+              "false_negatives": 2,
+              "false_positive_cases": 0,
+              "false_positives": 0,
+              "mode": "exact",
+              "negative_cases": 1,
+              "partial_cases": 0,
+              "precision": null,
+              "recall": 0.0,
+              "scored_cases": 2,
+              "total_cases": 2,
+              "true_positives": 0
+            },
+            "related": {
+              "case_false_positive_rate": 0.0,
+              "complete_cases": 2,
+              "coverage": 1.0,
+              "f1": 0.0,
+              "failed_cases": 0,
+              "false_negatives": 2,
+              "false_positive_cases": 0,
+              "false_positives": 0,
+              "mode": "related",
+              "negative_cases": 1,
+              "partial_cases": 0,
+              "precision": null,
+              "recall": 0.0,
+              "scored_cases": 2,
+              "total_cases": 2,
+              "true_positives": 0
+            }
+          }
+        },
+        "hybrid": {
+          "out_of_scope_prediction_count": 0,
+          "scoring": {
+            "exact": {
+              "case_false_positive_rate": 0.0,
+              "complete_cases": 2,
+              "coverage": 1.0,
+              "f1": 0.0,
+              "failed_cases": 0,
+              "false_negatives": 2,
+              "false_positive_cases": 0,
+              "false_positives": 0,
+              "mode": "exact",
+              "negative_cases": 1,
+              "partial_cases": 0,
+              "precision": null,
+              "recall": 0.0,
+              "scored_cases": 2,
+              "total_cases": 2,
+              "true_positives": 0
+            },
+            "related": {
+              "case_false_positive_rate": 0.0,
+              "complete_cases": 2,
+              "coverage": 1.0,
+              "f1": 0.0,
+              "failed_cases": 0,
+              "false_negatives": 2,
+              "false_positive_cases": 0,
+              "false_positives": 0,
+              "mode": "related",
+              "negative_cases": 1,
+              "partial_cases": 0,
+              "precision": null,
+              "recall": 0.0,
+              "scored_cases": 2,
+              "total_cases": 2,
+              "true_positives": 0
+            }
+          }
+        },
+        "llm": {
+          "out_of_scope_prediction_count": 0,
+          "scoring": {
+            "exact": {
+              "case_false_positive_rate": 0.0,
+              "complete_cases": 2,
+              "coverage": 1.0,
+              "f1": 0.0,
+              "failed_cases": 0,
+              "false_negatives": 2,
+              "false_positive_cases": 0,
+              "false_positives": 0,
+              "mode": "exact",
+              "negative_cases": 1,
+              "partial_cases": 0,
+              "precision": null,
+              "recall": 0.0,
+              "scored_cases": 2,
+              "total_cases": 2,
+              "true_positives": 0
+            },
+            "related": {
+              "case_false_positive_rate": 0.0,
+              "complete_cases": 2,
+              "coverage": 1.0,
+              "f1": 0.0,
+              "failed_cases": 0,
+              "false_negatives": 2,
+              "false_positive_cases": 0,
+              "false_positives": 0,
+              "mode": "related",
+              "negative_cases": 1,
+              "partial_cases": 0,
+              "precision": null,
+              "recall": 0.0,
+              "scored_cases": 2,
+              "total_cases": 2,
+              "true_positives": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

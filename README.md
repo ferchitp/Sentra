@@ -6,6 +6,17 @@ Sentra is a research project that combines traditional static analysis and large
 
 Can combining LLM-based code analysis with traditional static analysis improve software vulnerability detection compared to either approach independently?
 
+## Exploratory research results
+
+In a frozen 12-case pilot, Hybrid combined complementary detections and
+achieved scoped F1 of 0.600 on ten OWASP cases, compared with 0.333 for Bandit
+and 0.444 for the LLM. No shared Hybrid matches occurred. All three modes
+missed both labeled CWE-208 occurrences in the affected OAuthLib excerpt.
+The results describe this small exploratory sample.
+[Research report](research/report/README.md) ·
+[PDF](research/report/sentra-research-report.pdf) ·
+[Sanitized results](research/report/pilot_results.json)
+
 ## Project layout
 
 - `backend/app/` will contain the FastAPI application and coordinate analysis requests.
@@ -13,7 +24,7 @@ Can combining LLM-based code analysis with traditional static analysis improve s
 - `backend/tests/` contains the offline regression suite.
 - `frontend/` will contain the React and TypeScript interface, built with Vite and Tailwind CSS.
 - `research/datasets/` will document dataset sources, versions, and labels.
-- `research/evaluation/` contains the [preliminary scan demonstrations](research/evaluation/preliminary_live_scan.md). Formal evaluation scripts and results are planned.
+- `research/evaluation/` contains the frozen pilot runner, scoring protocol, and earlier [scan demonstrations](research/evaluation/preliminary_live_scan.md).
 
 ## Resume development
 

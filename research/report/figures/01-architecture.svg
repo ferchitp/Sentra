@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="492" height="245" preserveAspectRatio="xMinYMin meet" viewBox="0 0 492 245" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>Sentra pilot architecture</title>
+	<desc>Bandit and the LLM each capture one output. Hybrid is computed locally. Labels enter scoring only.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="492" height="245"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-245)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="153" y="197" width="186" height="39" rx="5" ry="5" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,98%); fill-rule: evenodd;"/>
+			<text x="197.385" y="221" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,442) scale(1,-1)">Pinned Python input</text>
+			<text x="177.02675" y="207" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,414) scale(1,-1)">Exact bytes verified against manifest</text>
+			<path d="M 246,197 L 246,187 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 125,187 L 367,187 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 125,187 L 125,176 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<polygon points="125 176, 122 181, 128 181" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,34%,44%); fill-rule: evenodd;"/>
+			<path d="M 367,187 L 367,176 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<polygon points="367 176, 364 181, 370 181" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,34%,44%); fill-rule: evenodd;"/>
+			<rect x="30" y="137" width="190" height="39" rx="5" ry="5" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,98%); fill-rule: evenodd;"/>
+			<text x="89.995" y="161" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,322) scale(1,-1)">Bandit capture</text>
+			<text x="74.2125" y="147" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,294) scale(1,-1)">Local AST rules · one scan</text>
+			<rect x="272" y="137" width="190" height="39" rx="5" ry="5" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(88%,95%,93%); fill-rule: evenodd;"/>
+			<text x="337.275" y="161" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,322) scale(1,-1)">LLM capture</text>
+			<text x="307.94625" y="147" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,294) scale(1,-1)">Structured review · one request</text>
+			<text x="8" y="95" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(6%,7%,26%); stroke:none;" transform="translate(0,190) scale(1,-1)">Original findings</text>
+			<text x="8" y="81" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,162) scale(1,-1)">Outcomes and timings</text>
+			<text x="414.988" y="95" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(6%,7%,26%); stroke:none;" transform="translate(0,190) scale(1,-1)">LLM safeguards</text>
+			<text x="375.3275" y="81" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,162) scale(1,-1)">Evidence and budget checks</text>
+			<path d="M 125,137 L 125,126 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 367,137 L 367,126 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 125,126 L 367,126 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 246,126 L 246,117 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<polygon points="246 117, 243 122, 249 122" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,34%,44%); fill-rule: evenodd;"/>
+			<rect x="153" y="78" width="186" height="39" rx="5" ry="5" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,98%); fill-rule: evenodd;"/>
+			<text x="192.1" y="102" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,204) scale(1,-1)">Local Hybrid matching</text>
+			<text x="187.18425" y="88" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,176) scale(1,-1)">Preserve both original captures</text>
+			<path d="M 246,78 L 246,61 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<polygon points="246 61, 243 66, 249 66" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,34%,44%); fill-rule: evenodd;"/>
+			<rect x="153" y="22" width="186" height="39" rx="5" ry="5" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,98%); fill-rule: evenodd;"/>
+			<text x="178.485" y="46" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,92) scale(1,-1)">Scoped scoring by authority</text>
+			<text x="179.38975" y="32" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,64) scale(1,-1)">Bandit · LLM · reconstructed Hybrid</text>
+			<text x="8" y="44" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,88) scale(1,-1)">Frozen labels</text>
+			<text x="8" y="30" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,60) scale(1,-1)">Scoring input only</text>
+			<path d="M 93,42 L 151,42 Z" style="stroke: rgb(26%,34%,44%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<polygon points="151 42, 146 45, 146 39" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,34%,44%); fill-rule: evenodd;"/>
+			<text x="344.64250000000004" y="8" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,16) scale(1,-1)">No additional model call for matching</text>
+		</g>
+	</g>
+</svg>

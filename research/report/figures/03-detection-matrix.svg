@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="492" height="236" preserveAspectRatio="xMinYMin meet" viewBox="0 0 492 236" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>Detection by labeled occurrence</title>
+	<desc>Five OWASP and two OAuthLib occurrences, marked hit or miss by mode.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="492" height="236"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-236)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="289.445" y="216" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,432) scale(1,-1)">Bandit</text>
+			<text x="366.725" y="216" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,432) scale(1,-1)">LLM</text>
+			<text x="433.165" y="216" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,432) scale(1,-1)">Hybrid</text>
+			<rect x="0" y="191" width="492" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,98%); fill-rule: evenodd;"/>
+			<text x="6" y="196" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(6%,7%,26%); stroke:none;" transform="translate(0,392) scale(1,-1)">OWASP benchmark</text>
+			<text x="6" y="177" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,354) scale(1,-1)">OWASP-PY-00064   CWE-614   line 62–65</text>
+			<rect x="279" y="173" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="294.60875" y="177" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,354) scale(1,-1)">MISS</text>
+			<rect x="351" y="173" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(88%,95%,93%); fill-rule: evenodd;"/>
+			<text x="370.15325" y="177" style="font-family: Helvetica-Bold; font-size: 8.5px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,354) scale(1,-1)">HIT</text>
+			<rect x="423" y="173" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(88%,95%,93%); fill-rule: evenodd;"/>
+			<text x="442.15325" y="177" style="font-family: Helvetica-Bold; font-size: 8.5px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,354) scale(1,-1)">HIT</text>
+			<text x="6" y="157" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,314) scale(1,-1)">OWASP-PY-00072   CWE-501   line 49</text>
+			<rect x="279" y="153" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="294.60875" y="157" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,314) scale(1,-1)">MISS</text>
+			<rect x="351" y="153" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="366.60875" y="157" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,314) scale(1,-1)">MISS</text>
+			<rect x="423" y="153" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="438.60875" y="157" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,314) scale(1,-1)">MISS</text>
+			<text x="6" y="137" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,274) scale(1,-1)">OWASP-PY-00114   CWE-330   line 47</text>
+			<rect x="279" y="133" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(88%,95%,93%); fill-rule: evenodd;"/>
+			<text x="298.15325" y="137" style="font-family: Helvetica-Bold; font-size: 8.5px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,274) scale(1,-1)">HIT</text>
+			<rect x="351" y="133" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="366.60875" y="137" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,274) scale(1,-1)">MISS</text>
+			<rect x="423" y="133" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(88%,95%,93%); fill-rule: evenodd;"/>
+			<text x="442.15325" y="137" style="font-family: Helvetica-Bold; font-size: 8.5px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,274) scale(1,-1)">HIT</text>
+			<text x="6" y="117" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,234) scale(1,-1)">OWASP-PY-00258   CWE-601   line 40</text>
+			<rect x="279" y="113" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="294.60875" y="117" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,234) scale(1,-1)">MISS</text>
+			<rect x="351" y="113" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(88%,95%,93%); fill-rule: evenodd;"/>
+			<text x="370.15325" y="117" style="font-family: Helvetica-Bold; font-size: 8.5px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,234) scale(1,-1)">HIT</text>
+			<rect x="423" y="113" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(88%,95%,93%); fill-rule: evenodd;"/>
+			<text x="442.15325" y="117" style="font-family: Helvetica-Bold; font-size: 8.5px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,234) scale(1,-1)">HIT</text>
+			<text x="6" y="97" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,194) scale(1,-1)">OWASP-PY-00497   CWE-501   line 43</text>
+			<rect x="279" y="93" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="294.60875" y="97" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,194) scale(1,-1)">MISS</text>
+			<rect x="351" y="93" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="366.60875" y="97" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,194) scale(1,-1)">MISS</text>
+			<rect x="423" y="93" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="438.60875" y="97" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,194) scale(1,-1)">MISS</text>
+			<rect x="0" y="65" width="492" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,98%); fill-rule: evenodd;"/>
+			<text x="6" y="70" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(6%,7%,26%); stroke:none;" transform="translate(0,140) scale(1,-1)">OAuthLib advisory pair</text>
+			<text x="6" y="51" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,102) scale(1,-1)">OAUTHLIB-3.3.1   CWE-208   line 47–49</text>
+			<rect x="279" y="47" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="294.60875" y="51" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,102) scale(1,-1)">MISS</text>
+			<rect x="351" y="47" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="366.60875" y="51" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,102) scale(1,-1)">MISS</text>
+			<rect x="423" y="47" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="438.60875" y="51" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,102) scale(1,-1)">MISS</text>
+			<text x="6" y="31" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,62) scale(1,-1)">OAUTHLIB-3.3.1   CWE-208   line 61</text>
+			<rect x="279" y="27" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="294.60875" y="31" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,62) scale(1,-1)">MISS</text>
+			<rect x="351" y="27" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="366.60875" y="31" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,62) scale(1,-1)">MISS</text>
+			<rect x="423" y="27" width="52" height="15" rx="3" ry="3" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="438.60875" y="31" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,62) scale(1,-1)">MISS</text>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="492" height="351" preserveAspectRatio="xMinYMin meet" viewBox="0 0 492 351" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>Per-case analysis latency</title>
+	<desc>Bandit and LLM timings are measured. Open diamonds mark reconstructed Hybrid latency.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="492" height="351"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-351)" style="clip-path: url(#clip)">
+		<g transform="">
+			<path d="M 137,35 L 137,310 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="131.0925" y="20" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,40) scale(1,-1)">0.0</text>
+			<path d="M 200,35 L 200,310 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="194.0925" y="20" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,40) scale(1,-1)">0.5</text>
+			<path d="M 263,35 L 263,310 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="257.0925" y="20" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,40) scale(1,-1)">1.0</text>
+			<path d="M 326,35 L 326,310 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="320.0925" y="20" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,40) scale(1,-1)">1.5</text>
+			<path d="M 389,35 L 389,310 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="383.0925" y="20" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,40) scale(1,-1)">2.0</text>
+			<path d="M 452,35 L 452,310 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="446.0925" y="20" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(26%,34%,44%); stroke:none;" transform="translate(0,40) scale(1,-1)">2.5</text>
+			<text x="273.483" y="6" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,12) scale(1,-1)">Seconds per case</text>
+			<circle cx="147" cy="334" r="3.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,34%,54%); fill-rule: evenodd;"/>
+			<rect x="252" y="331" width="6.399999999999977" height="6.399999999999977" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="351 338, 355 334, 351 330, 347 334" style="stroke: rgb(6%,7%,26%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="155" y="331" style="font-family: Helvetica; font-size: 9px;fill: rgb(13%,34%,54%); stroke:none;" transform="translate(0,662) scale(1,-1)">Bandit measured</text>
+			<text x="262" y="331" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,662) scale(1,-1)">LLM measured</text>
+			<text x="360" y="331" style="font-family: Helvetica; font-size: 9px;fill: rgb(6%,7%,26%); stroke:none;" transform="translate(0,662) scale(1,-1)">Hybrid reconstructed</text>
+			<text x="4" y="306" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(6%,7%,26%); stroke:none;" transform="translate(0,612) scale(1,-1)">OWASP benchmark</text>
+			<text x="4" y="283" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,566) scale(1,-1)">OWASP-PY-00064</text>
+			<path d="M 155.997099,286 L 360.154248,286 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<circle cx="155.99709875520784" cy="286" r="3.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,34%,54%); fill-rule: evenodd;"/>
+			<rect x="337.9487437519245" y="282.8" width="6.399999999999977" height="6.399999999999977" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="360.1542 290.1, 364.2542 286, 360.1542 281.9, 356.0542 286" style="stroke: rgb(6%,7%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="4" y="266" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,532) scale(1,-1)">OWASP-PY-00070</text>
+			<path d="M 159.283851,269 L 409.303189,269 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<circle cx="159.2838507090928" cy="269" r="3.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,34%,54%); fill-rule: evenodd;"/>
+			<rect x="383.81251279190184" y="265.8" width="6.399999999999977" height="6.399999999999977" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="409.3032 273.1, 413.4032 269, 409.3032 264.9, 405.2032 269" style="stroke: rgb(6%,7%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="4" y="249" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,498) scale(1,-1)">OWASP-PY-00072</text>
+			<path d="M 154.500145,252 L 439.37542,252 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<circle cx="154.50014529551845" cy="252" r="3.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,34%,54%); fill-rule: evenodd;"/>
+			<rect x="418.66279495758937" y="248.8" width="6.399999999999977" height="6.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="439.3754 256.1, 443.4754 252, 439.3754 247.9, 435.2754 252" style="stroke: rgb(6%,7%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="4" y="232" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,464) scale(1,-1)">OWASP-PY-00114</text>
+			<path d="M 156.293036,235 L 455.684418,235 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<circle cx="156.29303595446981" cy="235" r="3.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,34%,54%); fill-rule: evenodd;"/>
+			<rect x="432.7046655034181" y="231.8" width="6.399999999999977" height="6.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="455.6844 239.1, 459.7844 235, 455.6844 230.9, 451.5844 235" style="stroke: rgb(6%,7%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="4" y="215" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,430) scale(1,-1)">OWASP-PY-00128</text>
+			<path d="M 155.694347,218 L 362.124925,218 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<circle cx="155.694347082288" cy="218" r="3.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,34%,54%); fill-rule: evenodd;"/>
+			<rect x="340.2241042959038" y="214.8" width="6.399999999999977" height="6.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="362.1249 222.1, 366.2249 218, 362.1249 213.9, 358.0249 218" style="stroke: rgb(6%,7%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="4" y="198" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,396) scale(1,-1)">OWASP-PY-00258</text>
+			<path d="M 155.786568,201 L 356.310339,201 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<circle cx="155.7865684973076" cy="201" r="3.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,34%,54%); fill-rule: evenodd;"/>
+			<rect x="334.31905116566924" y="197.8" width="6.399999999999977" height="6.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="356.3103 205.1, 360.4103 201, 356.3103 196.9, 352.2103 201" style="stroke: rgb(6%,7%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="4" y="181" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,362) scale(1,-1)">OWASP-PY-00259</text>
+			<path d="M 154.207253,184 L 391.518294,184 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<circle cx="154.20725299965125" cy="184" r="3.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,34%,54%); fill-rule: evenodd;"/>
+			<rect x="371.105470498628" y="180.8" width="6.399999999999977" height="6.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="391.5183 188.1, 395.6183 184, 391.5183 179.9, 387.4183 184" style="stroke: rgb(6%,7%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="4" y="164" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,328) scale(1,-1)">OWASP-PY-00415</text>
+			<path d="M 153.819687,167 L 373.14804,167 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<circle cx="153.8196874553105" cy="167" r="3.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,34%,54%); fill-rule: evenodd;"/>
+			<rect x="353.12216245948804" y="163.8" width="6.399999999999977" height="6.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="373.148 171.1, 377.248 167, 373.148 162.9, 369.048 167" style="stroke: rgb(6%,7%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="4" y="147" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,294) scale(1,-1)">OWASP-PY-00497</text>
+			<path d="M 155.029251,150 L 412.200832,150 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<circle cx="155.02925079793204" cy="150" r="3.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,34%,54%); fill-rule: evenodd;"/>
+			<rect x="390.9620415856596" y="146.8" width="6.399999999999977" height="6.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="412.2008 154.1, 416.3008 150, 412.2008 145.9, 408.1008 150" style="stroke: rgb(6%,7%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="4" y="130" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,260) scale(1,-1)">OWASP-PY-00498</text>
+			<path d="M 178.143315,133 L 345.411271,133 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<circle cx="178.1433154992992" cy="133" r="3.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,34%,54%); fill-rule: evenodd;"/>
+			<rect x="301.0619392052293" y="129.8" width="6.399999999999977" height="6.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="345.4113 137.1, 349.5113 133, 345.4113 128.9, 341.3113 133" style="stroke: rgb(6%,7%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="4" y="104" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(6%,7%,26%); stroke:none;" transform="translate(0,208) scale(1,-1)">OAuthLib advisory pair</text>
+			<text x="4" y="81" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,162) scale(1,-1)">OAUTHLIB-3.3.1</text>
+			<path d="M 158.78991,84 L 441.29294,84 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<circle cx="158.78990966151468" cy="84" r="3.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,34%,54%); fill-rule: evenodd;"/>
+			<rect x="416.26840649982915" y="80.8" width="6.399999999999977" height="6.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="441.2929 88.1, 445.3929 84, 441.2929 79.9, 437.1929 84" style="stroke: rgb(6%,7%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="4" y="64" style="font-family: Helvetica; font-size: 9px;fill: rgb(10%,17%,27%); stroke:none;" transform="translate(0,128) scale(1,-1)">OAUTHLIB-4.0.0</text>
+			<path d="M 153.834104,67 L 276.665697,67 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<circle cx="153.83410399663262" cy="67" r="3.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,34%,54%); fill-rule: evenodd;"/>
+			<rect x="256.627598207281" y="63.8" width="6.399999999999977" height="6.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<polygon points="276.6657 71.1, 280.7657 67, 276.6657 62.9, 272.5657 67" style="stroke: rgb(6%,7%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+		</g>
+	</g>
+</svg>

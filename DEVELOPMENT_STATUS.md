@@ -17,6 +17,11 @@ frontend build passed.
 | 5. FastAPI backend | Pydantic contracts, scan dispatch, in-memory retry protection, concurrency limits, localhost endpoints, Swagger, and offline API integration tests. Manual Swagger checks passed for health and a Bandit-only scan. |
 | 6. Frontend | Landing page at `/`, responsive scanner at `/scan`, local Bandit default, cloud consent, and readable results with engine comparisons. The dashboard completed a real local Bandit scan against FastAPI. |
 
+Cinthia's development exercises also included the Bandit finding parser,
+LLM finding validator, Hybrid pair classifier, and ScanRequest source
+validator. The conversation records those component handoffs. Git
+checkpoints preserve their implementations.
+
 The [research notes](research/evaluation/preliminary_live_scan.md) record the
 standalone and hybrid demos and the manual FastAPI verification. Both analyzers
 found the hardcoded password placeholder on line 1 in the earlier demos. The
@@ -41,7 +46,8 @@ labels. See the [labeling review](research/datasets/development/labeling_review.
 Cinthia implemented the exact CWE and inclusive line-span predicate in
 `research/evaluation/score.py`. Stage 2 adds deterministic offline scoring,
 coverage reporting, and a [scoring protocol](research/evaluation/protocol.md).
-The held-out corpus remains unfrozen and construction awaits approval.
+This development exercise preceded the construction and freeze of the
+held-out pilot documented below.
 
 The virtual environment is local in `.venv/`. Keep the existing budget ledger
 at `backend/.runtime/llm_budget.sqlite3` to preserve spending history. API keys,
@@ -133,6 +139,40 @@ The approved 12-case inputs, scoring, matcher and reviewer versions are
 locked. The corrected design captures Bandit and LLM once per case and
 reconstructs Hybrid from those captures. The offline preflight verified
 the source artifacts and estimated $0.093175500 for 12 API requests.
-Formal execution awaits approval. See the
+See the
 [pilot plan](research/datasets/held_out/pilot_plan.md) for preflight,
 the run journal, and how to handle interruptions.
+
+## Phase 8 complete · exploratory pilot
+
+The researcher approved the completed exploratory analysis. The run used
+checkpoint [`148fd8f`](https://github.com/ferchitp/Sentra/commit/148fd8f39041d588cac59ca01243dfaf6688004b),
+the [frozen manifest](research/datasets/held_out/pilot_manifest.json), and the
+[pilot lock](research/evaluation/pilot_lock.json). Twelve Bandit scans and
+twelve LLM requests succeeded. Hybrid used the same captures and all
+twelve cases completed in all three modes. Usage-based API cost was
+$0.01555425.
+
+On the ten OWASP cases, exact and related-CWE F1 were identical for each
+mode: 0.333 for Bandit, 0.444 for LLM, and 0.600 for Hybrid. The OWASP
+gain came from complementary detections. The matcher produced zero
+shared findings. All three modes missed both labeled CWE-208 occurrences
+in the affected OAuthLib case and returned no findings on its fixed
+counterpart. Hybrid latency was reconstructed from sequential engine
+measurements and measured local matching overhead.
+
+The local experiment journal and spending ledger stay in
+`backend/.runtime/`, outside Git. The journal was verified against the
+frozen artifacts and its saved scoring summary was reproduced offline.
+Phase 9 begins with review of the report outline, figure plan, and
+sanitized results schema before drafting the full report.
+
+## Phase 9 complete · research documentation
+
+The [report](research/report/README.md), [PDF](research/report/sentra-research-report.pdf),
+five vector figures, and [sanitized results](research/report/pilot_results.json)
+document the scoped OWASP improvement and both OAuthLib misses. The
+[reproducibility guide](research/report/REPRODUCIBILITY.md) describes offline
+regeneration from the captured record and sanitized export. The report
+and sanitized export support offline reproduction. The researcher approved
+the revised report, figures, methodology, and disclosure.
